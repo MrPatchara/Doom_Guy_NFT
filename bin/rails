@@ -1,4 +1,8 @@
+
 #!/usr/bin/env ruby
+puts "=== BIN/RAILS START ==="
 APP_PATH = File.expand_path("../config/application", __dir__)
 require_relative "../config/boot"
+puts "=== AFTER BOOT ==="
 require "rails/commands"
+puts "=== AFTER RAILS/COMMANDS ==="

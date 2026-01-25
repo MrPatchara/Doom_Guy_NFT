@@ -1,0 +1,3 @@
+# Add eth gem for Ethereum signature
+# https://github.com/q9f/eth.rb
+gem 'eth', '~> 0.5.16'

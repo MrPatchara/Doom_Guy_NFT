@@ -1,0 +1,171 @@
+.dashboard-header,
+.stat-card,
+.mining-panel,
+.recent-blocks,
+.blocks-table,
+.blocks-table table,
+.blocks-table th,
+.blocks-table td {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Dashboard Flex Layout */
+.dashboard-flex-layout {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 70vh;
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 12px 6px;
+}
+.dashboard-left {
+  flex: 1 1 420px;
+  min-width: 320px;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dashboard-right {
+  flex: 1 1 340px;
+  min-width: 260px;
+  max-width: 370px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dashboard-header {
+  max-width: 100%;
+  margin: 0 0 8px 0;
+  text-align: left;
+}
+
+.stat-card {
+  padding: 2px 1px;
+  font-size: 16px;
+  border-radius: 6px;
+  background: rgba(0,0,0,0.18) !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-width: 0;
+}
+
+.stat-icon {
+  font-size: 2em;
+  margin-bottom: 0;
+}
+
+.stat-label {
+  font-size: 14px;
+}
+
+.stat-value {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.mining-panel {
+  width: 100%;
+  padding: 8px 6px;
+  border-radius: 10px;
+  background: rgba(0,0,0,0.18) !important;
+  box-shadow: none !important;
+  border: none !important;
+  margin-bottom: 0;
+}
+.recent-blocks, .blocks-table, .blocks-table table, .blocks-table th, .blocks-table td {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.recent-blocks {
+  width: 100%;
+  background: rgba(0,0,0,0.13) !important;
+  border-radius: 10px;
+  padding: 8px 4px;
+  max-height: 260px;
+  min-height: 120px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.blocks-table {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 180px;
+}
+.blocks-table table {
+  width: 100%;
+  font-size: 11px;
+  border-collapse: collapse;
+}
+.blocks-table th, .blocks-table td {
+  padding: 4px 2px;
+  text-align: center;
+  border: none;
+}
+.blocks-table th {
+  background: rgba(139,0,0,0.12);
+  font-weight: bold;
+}
+.blocks-table .empty-state {
+  color: #aaa;
+  font-style: italic;
+}
+
+.mining-panel h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+/* BG image as a true background layer */
+.dashboard-container.bg-mining-pool::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('/assets/background/minig_pool.png') center center/cover no-repeat;
+  opacity: 0.45;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.dashboard-container.bg-mining-pool > * {
+  position: relative;
+  z-index: 1;
+}
+/* Custom background for dashboard */
+.dashboard-container.bg-mining-pool {
+  background: url('/assets/background/minig_pool.png') center center/cover no-repeat, linear-gradient(135deg, rgba(139,0,0,0.3), rgba(61,26,26,0.3));
+  background-blend-mode: lighten;
+  box-shadow: 0 0 40px 0 rgba(0,0,0,0.7);
+  border-radius: 32px;
+  min-height: 80vh;
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 32px 18px;
+  position: relative;
+  overflow: hidden;
+  border: 3px solid rgba(139,0,0,0.18); /* โปร่งใสและบางลง */
+}
+
+/* Stats Grid: 4 columns in a row */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 0;
+  width: 100%;
+}

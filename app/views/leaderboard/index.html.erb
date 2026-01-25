@@ -1,0 +1,91 @@
+<div class="main-layout">
+  <%= render 'shared/navbar' %>
+  <div class="hub-container">
+    <div class="hub-bg" style="background-image: url('<%= asset_path('background/minig_pool.png') %>'); min-height: 480px; display: flex; flex-direction: row; align-items: flex-start; justify-content: center; gap: 32px; padding: 32px 0; position: relative;">
+      <div style="position: absolute; top: 24px; left: 24px; z-index: 10;">
+        <%= link_to '←', root_path, class: 'btn btn-secondary', style: 'font-size: 1.2em; font-weight: 700; padding: 2px 18px 2px 14px; border-radius: 7px; box-shadow: 0 0 4px #222; line-height: 1.1; min-width: 36px; min-height: 32px; display: inline-flex; align-items: center; justify-content: center;' %>
+      </div>
+      <!-- Podium Left -->
+      <div class="leaderboard-podium" style="flex:0 0 480px; display: flex; flex-direction: row; align-items: flex-end; justify-content: center; gap: 32px; background: rgba(0,0,0,0.22); border-radius: 24px; padding: 38px 18px; min-height: 480px; max-width: 480px; margin-left:auto; margin-right:auto;">
+        <% top_3 = @leaders.first(3) %>
+        <%# podium 2 - ซ้าย %>
+        <% if top_3[1] %>
+          <div class="podium-place second" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:320px;">
+            <div class="podium-rank" style="font-size:2.2em;">🥈</div>
+            <div class="podium-avatar" style="font-size:2.1em;">2</div>
+            <div class="podium-name" style="font-size:1.2em; font-weight:500; margin-top:6px;"><%= top_3[1][:character_name].presence || top_3[1][:wallet_address].truncate(12) %></div>
+            <div class="podium-stats" style="font-size:0.95em;">
+              <!-- ลบเลเวล -->
+              <div><%= number_with_delimiter(top_3[1][:balance].to_i) %> เหรียญ</div>
+            </div>
+            <div style="background:#c0c0c0; width:100%; height:72px; border-radius:10px 10px 0 0; margin-top:18px;"></div>
+          </div>
+        <% end %>
+        <%# podium 1 - กลาง %>
+        <% if top_3[0] %>
+          <div class="podium-place first" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:400px;">
+            <div class="podium-rank" style="font-size:3.2em;">👑</div>
+            <div class="podium-avatar champion" style="font-size:2.7em;">1</div>
+            <div class="podium-name" style="font-size:1.2em; font-weight:500; margin-top:6px;"><%= top_3[0][:character_name].presence || top_3[0][:wallet_address].truncate(12) %></div>
+            <div class="podium-stats" style="font-size:1em;">
+              <!-- ลบเลเวล -->
+              <div><%= number_with_delimiter(top_3[0][:balance].to_i) %> เหรียญ</div>
+            </div>
+            <div style="background:#ffd700; width:100%; height:110px; border-radius:14px 14px 0 0; margin-top:24px;"></div>
+          </div>
+        <% end %>
+        <%# podium 3 - ขวา %>
+        <% if top_3[2] %>
+          <div class="podium-place third" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:250px;">
+            <div class="podium-rank" style="font-size:2.3em;">🥉</div>
+            <div class="podium-avatar" style="font-size:1.8em;">3</div>
+            <div class="podium-name" style="font-size:1.2em; font-weight:500; margin-top:6px;"><%= top_3[2][:character_name].presence || top_3[2][:wallet_address].truncate(12) %></div>
+            <div class="podium-stats" style="font-size:0.85em;">
+              <!-- ลบเลเวล -->
+              <div><%= number_with_delimiter(top_3[2][:balance].to_i) %> เหรียญ</div>
+            </div>
+            <div style="background:#cd7f32; width:100%; height:54px; border-radius:12px 12px 0 0; margin-top:18px;"></div>
+          </div>
+        <% end %>
+      </div>
+      <!-- Table Right -->
+      <div class="leaderboard-table-all" style="flex:1; min-width:320px; background: rgba(0,0,0,0.18); border-radius: 18px; padding: 18px 12px; max-height: 420px; overflow-y: auto;">
+        <table style="width:100%; border-collapse:collapse;">
+          <thead>
+            <tr style="color:#ffcc00; font-size:1.1em;">
+              <th style="text-align:right; padding: 4px 8px;">#</th>
+              <th style="text-align:left; padding: 4px 8px;">ชื่อ</th>
+              <!-- ลบหัวตารางเลเวล -->
+              <th style="text-align:right; padding: 4px 8px;">เหรียญรวม</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @leaders.each do |leader| %>
+              <tr style="color:#fff; font-size:1em; background: <%= leader[:rank] <= 3 ? 'rgba(255,255,255,0.07)' : 'none' %>;">
+                <td style="text-align:right; padding: 4px 8px; font-weight: bold; color: <%= leader[:rank] == 1 ? '#ffd700' : leader[:rank] == 2 ? '#c0c0c0' : leader[:rank] == 3 ? '#cd7f32' : '#fff' %>;"> <%= leader[:rank] %> </td>
+                <td style="text-align:left; padding: 4px 8px; font-weight: 500;">
+                  <% if leader[:rank] == 1 %>
+                    <span style="color:#ffd700; font-weight:bold; font-size:1.12em; letter-spacing:1px;">
+                      👑 <%= leader[:character_name].presence || '-' %> 👑
+                    </span>
+                  <% elsif leader[:rank] == 2 %>
+                    <span style="color:#c0c0c0; font-weight:bold; font-size:1.06em; letter-spacing:0.5px;">
+                      🥈 <%= leader[:character_name].presence || '-' %> 🥈
+                    </span>
+                  <% elsif leader[:rank] == 3 %>
+                    <span style="color:#cd7f32; font-weight:bold;">
+                      🥉 <%= leader[:character_name].presence || '-' %> 🥉
+                    </span>
+                  <% else %>
+                    <%= leader[:character_name].presence || '-' %>
+                  <% end %>
+                </td>
+                <!-- ลบค่าตารางเลเวล -->
+                <td style="text-align:right; padding: 4px 8px;"> <%= number_with_delimiter(leader[:balance].to_i) %> </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>

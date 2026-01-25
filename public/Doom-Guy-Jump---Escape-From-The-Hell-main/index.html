@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escape From The Hell </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+    <div id="startScreen" class="overlay">
+        <img src="doom_logo.gif"  width="240" height="100"  alt="Welcome" class="welcome-picture">
+        <div class="welcome-text">
+              <h1>" ยินดีต้อนรับสู่ขุมนรก "</h1>
+              <p>วิธีเล่น: <br><br> กด .."Space Bar".. เพื่อกระโดด ! <br> ช่วย Doom Guy หนีออกจากนรกให้ได้ !</p>
+              <p>พร้อมหรือยัง? กด " Space Bar " เพื่อเริ่มเกม</p>
+              <p>เกมนี้สร้างโดย <a href="https://github.com/MrPatchara" target="_blank" style="color: chartreuse;">[Patchara Al-umaree]</a></p>
+              <img src="doom-face.gif"  width="200" height="200"  alt="Doom Guy" class="doom-guy-picture">
+        </div>
+    </div>
+    <div id="gameOverScreen" class="overlay">
+        <center>
+            <img src="die.gif"  width="60%" height="60%"  alt="Game Over" class="game-over-picture">
+            <h1>GAME OVER <br> DOOM GUY DEAD !</h1>
+        </center>
+        <h3>Your Score: </h3>
+        <p id="finalScore"></p>
+        <p>Press ESC to Restart</p>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

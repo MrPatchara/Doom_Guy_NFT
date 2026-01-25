@@ -1,0 +1,389 @@
+<div class="main-layout">
+  <%= render 'shared/navbar' %>
+  
+  <div class="wallet-container">
+    <!-- wallet-header removed as requested -->
+
+    <style>
+      .add-token-section {
+        margin-bottom: 24px;
+        text-align: center;
+        background: #181818;
+        border-radius: 14px;
+        box-shadow: 0 2px 12px 0 #0006;
+        padding: 18px 10px 14px 10px;
+        max-width: 420px;
+        margin-left: auto;
+        margin-right: auto;
+        border: 1.5px solid #292929;
+      }
+      .add-token-section .token-label {
+        font-size: 1.08em;
+        color: #ff3333;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+        margin-bottom: 2px;
+      }
+      .add-token-section .token-address {
+        font-family: monospace;
+        user-select: all;
+        font-size: 1em;
+        color: #fff;
+        background: #232323;
+        border-radius: 6px;
+        padding: 2px 8px;
+        margin-left: 4px;
+        margin-right: 4px;
+        display: inline-block;
+      }
+      .add-token-section .add-btn {
+        margin-top: 10px;
+        padding: 7px 22px;
+        font-size: 1.08em;
+        border-radius: 22px;
+        background: linear-gradient(90deg, #1a1a1a 60%, #2c2c2c 100%);
+        color: #ff3333;
+        border: 1.5px solid #ff3333;
+        font-weight: 600;
+        box-shadow: 0 1px 8px 0 #0004;
+        transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+        cursor: pointer;
+        outline: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .add-token-section .add-btn:hover {
+        background: linear-gradient(90deg, #2c2c2c 60%, #1a1a1a 100%);
+        color: #fff;
+        box-shadow: 0 2px 16px 0 #ff333355;
+        border-color: #fff;
+      }
+      .add-token-section .btn-icon {
+        font-size: 1.25em;
+        margin-right: 2px;
+        color: #ff3333;
+        transition: color 0.2s;
+      }
+      .add-token-section .add-btn:hover .btn-icon {
+        color: #fff;
+      }
+      .doom-coin-img {
+        width: 96px;
+        height: 96px;
+        margin-bottom: 12px;
+        border-radius: 50%;
+        background: #232323;
+        box-shadow: 0 0 24px 0 #a8001c, 0 4px 24px #000a;
+        filter: drop-shadow(0 0 16px #ff3333cc) brightness(1.15) contrast(1.1);
+        transition: filter 0.2s, box-shadow 0.2s, transform 0.2s;
+      }
+      .doom-coin-img:hover {
+        filter: drop-shadow(0 0 32px #ff3333) brightness(1.3) contrast(1.2);
+        box-shadow: 0 0 48px 0 #ff3333, 0 8px 32px #000c;
+        transform: scale(1.08) rotate(-8deg);
+      }
+    </style>
+
+    <%# Add DOOM Token to MetaMask section %>
+    <div class="add-token-section" style="margin-bottom: 24px; text-align: center;">
+      <img src="<%= asset_path('background/coin.png') %>" alt="DOOM Coin" class="doom-coin-img" />
+      <div style="font-size: 1.1em; margin-bottom: 4px;">
+        <b>DOOM Token Address:</b>
+        <span id="doom-token-address" style="font-family: monospace; user-select: all;">
+          0x7b81bff652e5a1a6d196cb721de7e7044a559521
+        </span>
+      </div>
+      <button id="add-doom-token-btn" class="btn btn-primary btn-sm" style="margin-top: 6px; padding: 3px 12px; font-size: 0.95em; line-height: 1.2; background: #181818; color: #ff3333; border: 1px solid #333;">
+        <span class="btn-icon" style="font-size: 1em; color: #ff3333;">➕</span> Add DOOM to MetaMask
+      </button>
+    </div>
+    <script>
+      document.getElementById('add-doom-token-btn')?.addEventListener('click', async function() {
+        if (window.ethereum && window.ethereum.request) {
+          try {
+            await window.ethereum.request({
+              method: 'wallet_watchAsset',
+              params: {
+                type: 'ERC20',
+                options: {
+                  address: '0x7b81bff652e5a1a6d196cb721de7e7044a559521',
+                  symbol: 'DOOM',
+                  decimals: 18,
+                  image: 'https://raw.githubusercontent.com/PatcharaK/Doom_Guy_NFT/main/app/assets/images/doom-token.png'
+                }
+              }
+            });
+          } catch (err) {
+            alert('MetaMask error: ' + (err.message || err));
+          }
+        } else {
+          alert('MetaMask is not available.');
+        }
+      });
+    </script>
+
+    <% if @wallet_address.blank? %>
+      <!-- Not Connected State -->
+      <div class="wallet-disconnected">
+        <div class="empty-state-icon">🔌</div>
+        <h2>ยังไม่ได้เชื่อมต่อ Wallet</h2>
+        <p>กรุณาเชื่อมต่อ MetaMask เพื่อดูยอดเงินและทำธุรกรรม</p>
+        <a href="<%= root_path %>" class="btn btn-primary btn-lg">
+          <span class="btn-icon">🦊</span> เชื่อมต่อ MetaMask
+        </a>
+      </div>
+    <% else %>
+      <!-- Balance Card -->
+      <div class="balance-card">
+        <div class="balance-header">
+          <div class="balance-label">ยอดเงินคงเหลือ</div>
+          <div class="wallet-info">
+            <span class="wallet-icon">📍</span>
+            <span class="wallet-address" title="<%= @wallet_address %>">
+              <%= @wallet_address.truncate(20) %>
+            </span>
+          </div>
+        </div>
+        <div class="balance-amount">
+          <span class="amount" id="wallet-balance"><%= number_with_delimiter(@balance.to_i, delimiter: ',') %></span>
+          <span class="currency">DOOM</span>
+          <script>
+            function refreshWalletBalance() {
+              fetch('/wallet_status')
+                .then(res => res.json())
+                .then(data => {
+                  if(data.connected && data.wallet_address) {
+                    fetch('/debug_wallet_status')
+                      .then(res => res.json())
+                      .then(info => {
+                        if(info.db_character && info.db_character.balance !== undefined) {
+                          document.getElementById('wallet-balance').textContent =
+                            info.db_character.balance.toLocaleString();
+                          document.getElementById('balance-usd').textContent =
+                            ((info.db_character.balance * 0.5).toLocaleString());
+                        }
+                      });
+                  }
+                });
+            }
+            window.addEventListener('pageshow', function(event) {
+              refreshWalletBalance();
+            });
+          </script>
+        </div>
+        <div class="balance-usd">
+          ≈ $<span id="balance-usd"><%= number_with_delimiter((@balance * 0.5).round(2), delimiter: ',') %></span> USD
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <button class="action-btn" id="refresh-balance-btn">
+          <div class="action-icon">🔄</div>
+          <div class="action-label">Refresh</div>
+        </button>
+        <button class="action-btn" id="withdraw-btn">
+          <div class="action-icon">💸</div>
+          <div class="action-label">Withdraw</div>
+        </button>
+        <!-- SEND and RECEIVE buttons removed as requested -->
+      </div>
+
+      <!-- Withdraw Form (Hidden by default) -->
+      <div class="withdraw-form" id="withdraw-form" style="display: none;">
+        <h2>💸 ถอนเงิน</h2>
+        <form id="withdraw-form-element">
+          <div class="form-group">
+            <label>จำนวนเงินที่ต้องการถอน (DOOM)</label>
+            <div class="input-with-max">
+              <input type="number" id="withdraw-amount" step="0.01" min="0" max="<%= @balance %>" placeholder="0.00" required />
+              <button type="button" class="btn-max" id="btn-max-withdraw">MAX</button>
+            </div>
+            <small class="form-help">ยอดคงเหลือ: <%= number_with_delimiter(@balance.to_i, delimiter: ',') %> DOOM</small>
+          </div>
+
+          <div class="form-group">
+            <label>ที่อยู่ปลายทาง</label>
+            <input type="text" id="withdraw-address" value="<%= @wallet_address %>" readonly />
+            <small class="form-help">ถอนไปยัง MetaMask wallet ของคุณ</small>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-success btn-lg">
+              <span class="btn-icon">✔️</span> ยืนยันการถอน
+            </button>
+            <button type="button" class="btn btn-secondary" id="cancel-withdraw-btn">
+              ยกเลิก
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Transaction History removed as requested -->
+
+      <!-- Statistics Cards -->
+      <div class="wallet-stats">
+        <div class="stat-card">
+          <div class="stat-icon">📊</div>
+          <div class="stat-content">
+            <div class="stat-label">Total Earned</div>
+            <div class="stat-value"><%= number_with_delimiter(@balance.to_i, delimiter: ',') %> DOOM</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">💎</div>
+          <div class="stat-content">
+            <div class="stat-label">Total Withdrawn</div>
+            <div class="stat-value">
+              <span id="total-withdrawn-js"><%= number_with_delimiter(@total_withdrawn, delimiter: ',') %></span> DOOM
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <script>
+        document.getElementById('add-doom-token-btn')?.addEventListener('click', async function() {
+          if (window.ethereum && window.ethereum.request) {
+            try {
+              await window.ethereum.request({
+                method: 'wallet_watchAsset',
+                params: {
+                  type: 'ERC20',
+                  options: {
+                    address: '0x7b81bff652e5a1a6d196cb721de7e7044a559521',
+                    symbol: 'DOOM',
+                    decimals: 18,
+                    image: 'https://raw.githubusercontent.com/PatcharaK/Doom_Guy_NFT/main/app/assets/images/doom-token.png'
+                  }
+                }
+              });
+            } catch (err) {
+              alert('MetaMask error: ' + (err.message || err));
+            }
+          } else {
+            alert('MetaMask is not available.');
+          }
+        });
+      </script>
+    <% end %>
+  </div>
+</div>
+
+<script>
+  // Withdraw form toggle
+  document.getElementById('withdraw-btn')?.addEventListener('click', function() {
+    const form = document.getElementById('withdraw-form');
+    form.style.display = form.style.display === 'none' ? 'block' : 'none';
+  });
+
+  document.getElementById('cancel-withdraw-btn')?.addEventListener('click', function() {
+    document.getElementById('withdraw-form').style.display = 'none';
+  });
+
+  // Max withdraw button
+  document.getElementById('btn-max-withdraw')?.addEventListener('click', function() {
+    const maxAmount = document.getElementById('withdraw-amount').getAttribute('max');
+    document.getElementById('withdraw-amount').value = maxAmount;
+  });
+
+  // Withdraw form submission (ใหม่: ขอ signature จาก backend แล้ว mint ผ่าน Metamask)
+  document.getElementById('withdraw-form-element')?.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const amount = Math.floor(Number(document.getElementById('withdraw-amount').value));
+    const submitBtn = e.target.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span class="btn-icon">⏳</span> Processing...';
+    try {
+      // ขอ signature จาก backend
+      const response = await fetch('/wallet/withdraw_signature', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRF-Token': document.querySelector('[name="csrf-token"]').content
+        },
+        body: JSON.stringify({ amount: amount })
+      });
+      const data = await response.json();
+      if (!data.success) {
+        alert(`❌ เกิดข้อผิดพลาด: ${data.error}`);
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span class="btn-icon">✔️</span> ยืนยันการถอน';
+        return;
+      }
+
+      // เรียก mintWithSignature ผ่าน Metamask (ethers.js)
+      // ต้องแน่ใจว่า window.ethereum, ethers.js, และ contract ABI ถูกโหลดในหน้าเพจ
+      if (window.ethereum && window.ethers) {
+        const provider = new ethers.providers.Web3Provider(window.ethereum);
+        await provider.send("eth_requestAccounts", []);
+        const signer = provider.getSigner();
+        // Contract address และ ABI (ควร import ABI จริงมาในโปรเจกต์)
+        const contractAddress = "0x7b81bff652e5a1a6d196cb721de7e7044a559521";
+        const contractABI = [
+          // เฉพาะฟังก์ชัน mintWithSignature
+          "function mintWithSignature(uint256 amount, uint256 nonce, bytes signature) public"
+        ];
+        const contract = new ethers.Contract(contractAddress, contractABI, signer);
+        // เรียก mintWithSignature
+        // DEBUG: log ทุกค่าก่อนเรียก mintWithSignature
+        const senderAddr = (await signer.getAddress()).toLowerCase();
+        const backendUser = data.user ? data.user.toLowerCase() : undefined;
+        console.log('DEBUG mintWithSignature params:', {
+          user: senderAddr,
+          backendUser: backendUser,
+          amount: data.amount,
+          nonce: data.nonce,
+          contract: contractAddress.toLowerCase(),
+          signature: data.signature
+        });
+        if (backendUser && senderAddr !== backendUser) {
+          console.warn('WARNING: MetaMask sender address != backend signed user address!');
+        }
+        const tx = await contract.mintWithSignature(
+          ethers.BigNumber.from(data.amount),
+          ethers.BigNumber.from(data.nonce),
+          data.signature
+        );
+        await tx.wait();
+        // อัปเดต Total Withdrawn ใน localStorage และ UI
+        let totalWithdrawn = parseInt(localStorage.getItem('doom_total_withdrawn') || '0', 10);
+        totalWithdrawn += amount;
+        localStorage.setItem('doom_total_withdrawn', totalWithdrawn);
+        document.getElementById('total-withdrawn-js').textContent = totalWithdrawn.toLocaleString();
+        alert(`✅ ถอนเงินสำเร็จ!\n\nจำนวน: ${amount} DOOM\nTx Hash: ${tx.hash}`);
+        // location.reload(); // ไม่ reload เพื่อให้ Total Withdrawn อัปเดตทันที
+      // โหลด Total Withdrawn จาก localStorage หรือ backend เมื่อเปิดหน้า
+      document.addEventListener('DOMContentLoaded', function() {
+        let backendTotal = <%= @total_withdrawn.to_i %>;
+        let localTotal = localStorage.getItem('doom_total_withdrawn');
+        let totalWithdrawn = localTotal !== null ? parseInt(localTotal, 10) : backendTotal;
+        // ถ้า localStorage ยังไม่มี ให้เซ็ตจาก backend
+        if (localTotal === null) {
+          localStorage.setItem('doom_total_withdrawn', backendTotal);
+        }
+        document.getElementById('total-withdrawn-js').textContent = totalWithdrawn.toLocaleString();
+      });
+      } else {
+        alert('❌ ไม่พบ Metamask หรือ ethers.js');
+      }
+    } catch (error) {
+      alert('❌ เกิดข้อผิดพลาด: ' + (error.message || error));
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<span class="btn-icon">✔️</span> ยืนยันการถอน';
+    }
+  });
+
+  // Refresh balance
+  document.getElementById('refresh-balance-btn')?.addEventListener('click', function() {
+    location.reload();
+  });
+
+  // Other action buttons (placeholder)
+  // SEND and RECEIVE button handlers removed
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>

@@ -1,0 +1,146 @@
+</script>
+<script>
+// เปิด modal รายละเอียดอุปกรณ์จริง
+function showItemModal(card) {
+  const modal = document.getElementById('item-modal');
+  document.getElementById('modal-item-img').src = card.getAttribute('data-item-image');
+  document.getElementById('modal-item-name').textContent = card.getAttribute('data-item-name') + ' +' + card.getAttribute('data-item-enhance');
+  document.getElementById('modal-item-meta').textContent = `Class: ${card.getAttribute('data-item-class')} | ประเภท: ${card.getAttribute('data-item-type')}`;
+  document.getElementById('modal-item-desc').innerHTML = `ATK +${card.getAttribute('data-item-atk')}<br>DEF +${card.getAttribute('data-item-def')}<br>รายละเอียด: ${card.getAttribute('data-item-desc')}`;
+  modal.style.display = 'flex';
+}
+// ปิด modal เมื่อคลิกนอกกล่อง
+window.onclick = function(event) {
+  var modal = document.getElementById('item-modal');
+  if (event.target === modal) {
+    modal.style.display = 'none';
+  }
+}
+</script>
+<div class="main-layout">
+  <%= render 'shared/navbar' %>
+  <div class="hub-container">
+    <div class="hub-bg" style="background-image: url('<%= asset_path('background/codex_page.png') %>'); position: relative;">
+      <div style="position: absolute; top: 24px; left: 24px; z-index: 10;">
+        <%= link_to '←', gacha_shop_path, class: 'btn btn-secondary', style: 'font-size: 1.2em; font-weight: 700; padding: 2px 18px 2px 14px; border-radius: 7px; box-shadow: 0 0 4px #222; line-height: 1.1; min-width: 36px; min-height: 32px; display: inline-flex; align-items: center; justify-content: center;' %>
+      </div>
+      <div class="hub-overlay">
+        <div class="hub-content" style="max-width: 900px; margin: 0 auto; padding: 24px 0 32px 0;">
+          <!-- filter bar now below back button -->
+          <div style="height: 40px;"></div>
+          <div class="encyclopedia-filters" style="display: flex; align-items: center; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; position: sticky; top: 64px; z-index: 20; background: rgba(34,34,34,0.92); border-radius: 12px; padding: 12px 12px 8px 12px; box-shadow: 0 0 8px #ffd700, 0 0 2px #222;">
+            <% categories = @equipments.map(&:equipment_type).uniq %>
+            <% categories.each_with_index do |cat, idx| %>
+              <button class="encyclopedia-filter-btn" data-category="<%= cat %>" style="background: #ffd700; color: #222; border: none; border-radius: 8px; padding: 6px 18px; font-weight: bold; cursor: pointer; margin-right: 6px; transition: background 0.2s; margin-bottom: 4px;" <%= 'data-active="true"' if idx == 0 %>><%= cat %></button>
+            <% end %>
+            <span style="margin-left: 24px; color: #fff;">Class:
+              <select id="class-filter" style="border-radius: 6px; padding: 2px 8px;">
+                <option value="all">ทั้งหมด</option>
+                <% @equipments.map(&:rarity).uniq.compact.each do |cls| %>
+                  <option value="<%= cls %>"><%= cls.capitalize %></option>
+                <% end %>
+              </select>
+            </span>
+            <span style="margin-left: 18px; color: #fff;">ระดับ:
+              <select id="enhance-level" style="border-radius: 6px; padding: 2px 8px;">
+                <option value="all">ทั้งหมด</option>
+                <% (0..10).each do |lv| %>
+                  <option value="<%= lv %>">+<%= lv %></option>
+                <% end %>
+              </select>
+            </span>
+          </div>
+        <div class="encyclopedia-grid" id="encyclopedia-grid" style="display: none; grid-template-columns: repeat(6, 1fr); gap: 18px; margin-top: 12px; width: 100%; max-width: 900px; max-height: 480px; overflow-y: auto; background: rgba(0,0,0,0.18); border-radius: 16px; padding: 12px 8px; box-shadow: 0 0 12px #ffd700, 0 0 4px #222;">
+          <% @equipments.group_by(&:equipment_type).each do |type, items| %>
+            </script>
+            <script>
+            // ฟิลเตอร์หมวดหมู่, class, และระดับ (frontend only)
+            document.addEventListener('DOMContentLoaded', function() {
+              const filterBtns = document.querySelectorAll('.encyclopedia-filter-btn');
+              const enhanceSelect = document.getElementById('enhance-level');
+              const classSelect = document.getElementById('class-filter');
+              const allCards = document.querySelectorAll('.encyclopedia-card');
+              const grid = document.getElementById('encyclopedia-grid');
+              grid.style.display = 'grid';
+              filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                  filterBtns.forEach(b => b.style.outline = 'none');
+                  this.style.outline = '2px solid #fff';
+                  const cat = this.getAttribute('data-category');
+                  const enhance = enhanceSelect.value;
+                  const cls = classSelect.value;
+                  filterCards(cat, cls, enhance);
+                });
+              });
+              enhanceSelect.addEventListener('change', function() {
+                const catBtn = document.querySelector('.encyclopedia-filter-btn[style*="outline"]');
+                const cat = catBtn ? catBtn.getAttribute('data-category') : null;
+                const cls = classSelect.value;
+                filterCards(cat, cls, this.value);
+              });
+              classSelect.addEventListener('change', function() {
+                const catBtn = document.querySelector('.encyclopedia-filter-btn[style*="outline"]');
+                const cat = catBtn ? catBtn.getAttribute('data-category') : null;
+                const enhance = enhanceSelect.value;
+                filterCards(cat, this.value, enhance);
+              });
+              function filterCards(category, cls, enhance) {
+                allCards.forEach(card => {
+                  const type = card.querySelector('.encyclopedia-item-type').innerText.trim();
+                  const cardClass = card.querySelector('.encyclopedia-item-class').innerText.trim().toLowerCase();
+                  const lv = card.querySelector('.encyclopedia-item-enhance span').innerText.trim();
+                  let show = true;
+                  if (category && type !== category) show = false;
+                  if (cls !== 'all' && cardClass !== cls.toLowerCase()) show = false;
+                  if (enhance !== 'all' && lv !== enhance) show = false;
+                  card.style.display = show ? '' : 'none';
+                });
+              }
+              // ไม่แสดง grid จนกว่าจะเลือกหมวดหมู่
+            });
+            </script>
+            <% items.each do |item| %>
+              <div class="encyclopedia-card"
+                data-item-name="<%= item.name %>"
+                data-item-image="/assets/<%= item.image_path.presence || 'background/weapon1.png' %>"
+                data-item-class="<%= item.rarity&.capitalize %>"
+                data-item-type="<%= item.equipment_type %>"
+                data-item-enhance="<%= item.enhancement_level %>"
+                data-item-desc="<%= item.description.to_s.gsub('"', '&quot;').gsub("'", "&apos;") %>"
+                data-item-atk="<%= item.attack_bonus %>"
+                data-item-def="<%= item.defend_bonus %>"
+                style="background: rgba(255,255,255,0.12); border-radius: 10px; box-shadow: 0 0 8px #ffd700, 0 0 2px #222; padding: 12px 8px; text-align: center; cursor: pointer; transition: transform 0.12s, box-shadow 0.12s;"
+                onclick="showItemModal(this)">
+                <% begin %>
+                  <% if item.image_path.present? %>
+                    <%= image_tag("/assets/#{item.image_path}", class: 'encyclopedia-item-img', style: 'width: 64px; height: 64px; object-fit: contain; margin-bottom: 6px;') %>
+                  <% else %>
+                    <%= image_tag('background/weapon1.png', class: 'encyclopedia-item-img', style: 'width: 64px; height: 64px; object-fit: contain; margin-bottom: 6px;') %>
+                  <% end %>
+                <% rescue => e %>
+                  <%= image_tag('background/weapon1.png', class: 'encyclopedia-item-img', style: 'width: 64px; height: 64px; object-fit: contain; margin-bottom: 6px;') %>
+                <% end %>
+                <div class="encyclopedia-item-name" style="color: #ffd700; font-weight: bold;"><%= item.name %></div>
+                <div class="encyclopedia-item-class" style="color: #fff; font-size: 0.95em;"><%= item.rarity&.capitalize %></div>
+                <div class="encyclopedia-item-type" style="color: #fff; font-size: 0.92em;"><%= item.equipment_type %></div>
+                <div class="encyclopedia-item-enhance" style="color: #fff; font-size: 0.92em;">+<span id="enhance-lv"><%= item.enhancement_level %></span></div>
+              </div>
+            <% end %>
+          <% end %>
+        </div>
+        <!-- Modal -->
+        <div id="item-modal" class="encyclopedia-modal" style="display:none; position: fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.55); align-items:center; justify-content:center; z-index:999;">
+          <div class="encyclopedia-modal-content" style="background: #222; border-radius: 16px; padding: 32px 28px; min-width: 320px; max-width: 90vw; color: #fff; position: relative; box-shadow: 0 0 24px #ffd700;">
+            <span class="close-modal" onclick="document.getElementById('item-modal').style.display='none'" style="position: absolute; top: 12px; right: 18px; font-size: 2em; color: #ffd700; cursor: pointer;">&times;</span>
+            <div style="text-align:center;">
+              <img id="modal-item-img" src="" style="width: 96px; height: 96px; object-fit: contain; margin-bottom: 12px;">
+              <div id="modal-item-name" style="font-size: 1.3em; color: #ffd700; font-weight: bold;"></div>
+              <div id="modal-item-meta" style="margin: 8px 0 12px 0; color: #fff;"></div>
+              <div id="modal-item-desc" style="background: rgba(255,255,255,0.08); border-radius: 8px; padding: 10px 16px; color: #fff;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

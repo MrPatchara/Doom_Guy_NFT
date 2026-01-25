@@ -1,0 +1,159 @@
+<div class="main-layout">
+  <%= render 'shared/navbar' %>
+
+  <div class="hub-container">
+    <div class="hub-bg" style="background-image: url('<%= asset_path('background/pluse_eqiupment.png') %>'); position: relative;">
+      <div style="position: absolute; top: 24px; left: 24px; z-index: 10;">
+        <%= link_to '←', hub_path, class: 'btn btn-secondary', style: 'font-size: 1.2em; font-weight: 700; padding: 2px 18px 2px 14px; border-radius: 7px; box-shadow: 0 0 4px #222; line-height: 1.1; min-width: 36px; min-height: 32px; display: inline-flex; align-items: center; justify-content: center;' %>
+      </div>
+      <div class="hub-overlay">
+        <div class="hub-content">
+          <h1 class="hub-title">เสริมแกร่งอุปกรณ์</h1>
+          <p class="hub-subtitle">เลือกอุปกรณ์ที่ต้องการตีบวก</p>
+          <div class="enhance-main-layout" style="display: flex; gap: 32px; align-items: flex-start; justify-content: center; margin-top: 32px;">
+            <!-- Left: แท่นตีบวก -->
+            <div class="enhance-left" style="flex: 1; min-width: 320px; max-width: 400px; background: rgba(255,255,255,0.08); border-radius: 18px; padding: 32px 24px; box-shadow: 0 0 12px #222; display: flex; flex-direction: column; align-items: center;">
+              <div id="enhance-slot" class="enhance-slot" style="width: 320px; height: 120px; border: 2px dashed #ff6666; border-radius: 16px; background: #2226; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; position: relative;">
+                <span id="enhance-slot-placeholder" style="color: #bbb;">เลือกอุปกรณ์</span>
+              </div>
+              <div id="enhance-stats" style="min-height: 40px; text-align: center; color: #fff; font-size: 1em; margin-bottom: 6px;"></div>
+              <div id="enhance-info" style="min-height: 28px; text-align: center; color: #ffb347; font-size: 1em; margin-bottom: 10px;"></div>
+              <button id="enhance-btn" class="btn-enhance-risk" style="width: 90px; font-size: 1em; background: linear-gradient(90deg, #ff6666 60%, #fff176 100%); color: #222; border: 2px solid #ff2222; border-radius: 8px; box-shadow: 0 0 8px #ff6666, 0 0 2px #fff176; font-weight: bold; letter-spacing: 1px; margin: 0 auto 0; display: block; transition: background 0.2s, box-shadow 0.2s;" disabled>
+                <span style="font-size:1.2em;">⚡</span> ตีบวก
+              </button>
+            </div>
+            <!-- Right: กระเป๋าอุปกรณ์ -->
+            <div class="enhance-right" style="flex: 1.2; min-width: 320px; max-width: 420px;">
+              <h3 style="color: #fff; margin-bottom: 12px;">อุปกรณ์ในกระเป๋า</h3>
+              <div class="inventory-scroll-wrapper" style="max-height: 420px; overflow-y: auto; background: rgba(0,0,0,0.18); border-radius: 12px; padding: 18px; box-shadow: 0 2px 8px #0004;">
+                <div class="inventory-grid-vertical" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 12px; min-width: 280px;">
+                  <% @character.character_equipments.where(slot_type: 'inventory').each do |char_eq| %>
+                    <div class="inventory-slot item-slot clickable"
+                      data-character-equipment-id="<%= char_eq.id %>"
+                      data-equipment-id="<%= char_eq.equipment.id %>"
+                      data-equipment-name="<%= char_eq.equipment.name %>"
+                      data-enhancement="<%= char_eq.equipment.enhancement_level %>"
+                      data-image-path="<%= char_eq.equipment.image_path %>"
+                      data-hp-bonus="<%= char_eq.equipment.hp_bonus || 0 %>"
+                      data-attack-bonus="<%= char_eq.equipment.attack_bonus || 0 %>"
+                      data-defend-bonus="<%= char_eq.equipment.defend_bonus || 0 %>"
+                      data-brain-bonus="<%= char_eq.equipment.brain_bonus || 0 %>"
+                      data-knowledge-bonus="<%= char_eq.equipment.knowledge_bonus || 0 %>"
+                      data-coding-bonus="<%= char_eq.equipment.coding_bonus || 0 %>"
+                      data-algorithm-bonus="<%= char_eq.equipment.algorithm_bonus || 0 %>"
+                      data-caffeine-bonus="<%= char_eq.equipment.caffeine_bonus || 0 %>"
+                      data-luck-bonus="<%= char_eq.equipment.luck_bonus || 0 %>"
+                      onclick="selectForEnhance(this)"
+                      title="<%= char_eq.equipment.name %>">
+                      <% if char_eq.equipment.image_path %>
+                        <img src="/assets/<%= char_eq.equipment.image_path %>" alt="<%= char_eq.equipment.name %>" class="item-image" style="width: 48px; height: 48px; object-fit: contain;" />
+                      <% else %>
+                        <div class="slot-empty-icon">📦</div>
+                      <% end %>
+                      <div class="item-enhancement">+<%= char_eq.equipment.enhancement_level %></div>
+                    </div>
+                  <% end %>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let selectedEnhanceItem = null;
+
+function selectForEnhance(element) {
+  // Highlight selected
+  document.querySelectorAll('.inventory-slot').forEach(el => el.classList.remove('selected'));
+  element.classList.add('selected');
+
+  // เคลียร์ทุกช่องก่อนแสดงใหม่
+  document.getElementById('enhance-stats').innerHTML = '';
+  document.getElementById('enhance-info').innerHTML = '';
+  const slot = document.getElementById('enhance-slot');
+  const placeholder = document.getElementById('enhance-slot-placeholder');
+  slot.innerHTML = '';
+  if (placeholder) placeholder.style.display = 'none';
+
+  // Show in enhance slot
+  const imgPath = element.dataset.imagePath;
+  const name = element.dataset.equipmentName;
+  const enhancement = element.dataset.enhancement;
+  slot.innerHTML = `<div style='display:flex;align-items:center;gap:18px;width:300px;'><img src='/assets/${imgPath}' alt='${name}' style='width:64px;height:64px;object-fit:contain;'/><div style='color:#fff;word-break:break-word;font-size:1.1em;max-width:210px;'>${name} <span style='color:#0ff;'>+${enhancement}</span></div></div>`;
+
+  // Show stat info
+  const stats = getStatsFromElement(element);
+  const nextStats = calcNextEnhanceStats(stats, parseInt(enhancement));
+  let statHtml = '<div style="font-size:1em;">';
+  let hasStat = false;
+  for (const key in stats) {
+    if (stats[key] > 0) {
+      hasStat = true;
+      statHtml += `<div style='margin-bottom:2px;'><span style='color:#fff;'>${statIcon(key)}</span> <span>${statName(key)}</span> <span style='color:#0ff;'>+${stats[key]}</span>`;
+      if (parseInt(enhancement) < 10 && nextStats[key] > stats[key]) {
+        statHtml += ` <span style='color:#ffb347;'>(+${nextStats[key]-stats[key]})</span>`;
+      }
+      statHtml += '</div>';
+    }
+  }
+  statHtml += hasStat ? '</div>' : '<span style="color:#bbb;">ไม่มีค่าสถานะ</span>';
+  document.getElementById('enhance-stats').innerHTML = statHtml;
+
+  // Show info
+  if (parseInt(enhancement) >= 10) {
+    document.getElementById('enhance-info').innerHTML = `<span style='color:#ff2222;font-weight:bold;'>ถึงขีดจำกัด +10 แล้ว</span>`;
+  } else {
+    document.getElementById('enhance-info').innerHTML = `โอกาสสำเร็จ <span id='success-rate' style='color:#ff2222;font-weight:bold;'>${calcSuccessRate(enhancement)}%</span> <span style='color:#ff6666;'>(มีโอกาสล้มเหลว!)</span>`;
+  }
+
+  // Enable/disable button
+  document.getElementById('enhance-btn').disabled = parseInt(enhancement) >= 10;
+  selectedEnhanceItem = {
+    id: element.dataset.characterEquipmentId,
+    enhancement: parseInt(enhancement)
+  };
+}
+
+function getStatsFromElement(element) {
+  // สามารถเพิ่ม stat key ได้ตามต้องการ
+  return {
+    hp: parseInt(element.dataset.hpBonus) || 0,
+    attack: parseInt(element.dataset.attackBonus) || 0,
+    defend: parseInt(element.dataset.defendBonus) || 0,
+    brain: parseInt(element.dataset.brainBonus) || 0,
+    knowledge: parseInt(element.dataset.knowledgeBonus) || 0,
+    coding: parseInt(element.dataset.codingBonus) || 0,
+    algorithm: parseInt(element.dataset.algorithmBonus) || 0,
+    caffeine: parseInt(element.dataset.caffeineBonus) || 0,
+    luck: parseInt(element.dataset.luckBonus) || 0
+  };
+}
+
+function calcNextEnhanceStats(stats, enhancement) {
+  // ตัวอย่าง: ทุก stat เพิ่มขึ้น 10% ต่อ +1 (ปรับสูตรได้)
+  let next = {};
+  for (const key in stats) {
+    next[key] = Math.round(stats[key] * (1 + 0.1 * (enhancement + 1)));
+  }
+  return next;
+}
+
+function statIcon(key) {
+  const icons = {hp:'❤️',attack:'⚔️',defend:'🛡️',brain:'🧠',knowledge:'📚',coding:'💻',algorithm:'🔢',caffeine:'☕',luck:'✨'};
+  return icons[key] || '';
+}
+function statName(key) {
+  const names = {hp:'HP',attack:'โจมตี',defend:'ป้องกัน',brain:'สมอง',knowledge:'ความรู้',coding:'โค้ด',algorithm:'อัลก.',caffeine:'คาเฟอีน',luck:'โชค'};
+  return names[key] || key;
+}
+
+function calcSuccessRate(enhancement) {
+  // ตัวอย่างสูตร: +0-+3 = 100%, +4 = 80%, +5 = 60%, +6 = 40%, +7 = 20%, +8 = 10%, +9 = 5%, +10 = 1%
+  const rates = [100,100,100,100,80,60,40,20,10,5,1];
+  return rates[parseInt(enhancement)] !== undefined ? rates[parseInt(enhancement)] : 1;
+}
+</script>

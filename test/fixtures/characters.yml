@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  wallet_address: MyString
+  character_name: MyString
+  gender: MyString
+  created_at: 2026-01-12 22:24:36
+
+two:
+  wallet_address: MyString
+  character_name: MyString
+  gender: MyString
+  created_at: 2026-01-12 22:24:36

@@ -1,0 +1,205 @@
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const openBtn = document.getElementById('enter-boss-fight-btn');
+    const modal = document.getElementById('boss-fight-modal');
+    const cancelBtn = document.getElementById('cancel-boss-fight');
+    const confirmBtn = document.getElementById('confirm-boss-fight');
+    const errorDiv = document.getElementById('boss-fight-modal-error');
+    let selectedBoss = '';
+
+    if (openBtn && modal) {
+      openBtn.addEventListener('click', function() {
+        modal.style.display = 'flex';
+        errorDiv.style.display = 'none';
+        errorDiv.textContent = '';
+      });
+    }
+    if (cancelBtn && modal) {
+      cancelBtn.addEventListener('click', function() {
+        modal.style.display = 'none';
+      });
+    }
+    document.querySelectorAll('.enter-boss-fight-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        selectedBoss = btn.getAttribute('data-boss');
+        // เปลี่ยนข้อความ modal ตามบอส
+        let bossName = 'ศาสตราจารย์แคล';
+        if (selectedBoss === 'compiler') bossName = 'ศาสตราจารย์คอมไพลเลอร์';
+        if (selectedBoss === 'network') bossName = 'ศาสตราจารย์เครือข่าย';
+        modal.querySelector('p').innerHTML = `ต้องใช้ <b>1000 เหรียญ</b> เพื่อเข้าสู้กับ${bossName}<br>คุณต้องการดำเนินการต่อหรือไม่?`;
+        modal.style.display = 'flex';
+        errorDiv.style.display = 'none';
+        errorDiv.textContent = '';
+      });
+    });
+    if (confirmBtn) {
+      confirmBtn.addEventListener('click', function() {
+        confirmBtn.disabled = true;
+        errorDiv.style.display = 'none';
+        errorDiv.textContent = '';
+        let postUrl = '/final_dungeon/enter_boss_fight_cal';
+        if (selectedBoss === 'compiler') postUrl = '/final_dungeon/enter_boss_fight_compiler';
+        if (selectedBoss === 'network') postUrl = '/final_dungeon/enter_boss_fight_network';
+        fetch(postUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content
+          },
+          body: JSON.stringify({})
+        })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            window.location.href = data.redirect_to;
+          } else {
+            errorDiv.textContent = data.error || 'เกิดข้อผิดพลาด';
+            errorDiv.style.display = 'block';
+            confirmBtn.disabled = false;
+          }
+        })
+        .catch(() => {
+          errorDiv.textContent = 'เกิดข้อผิดพลาด';
+          errorDiv.style.display = 'block';
+          confirmBtn.disabled = false;
+        });
+      });
+    }
+  });
+</script>
+<%# app/views/final_dungeon/select_boss.html.erb %>
+<div class="main-layout">
+    <style>
+      .boss-img-animate {
+        animation: boss-float 2.2s ease-in-out infinite alternate;
+        transition: transform 0.2s;
+      }
+      @keyframes boss-float {
+        0% { transform: translateY(0) scale(1.01); }
+        50% { transform: translateY(-12px) scale(1.04); }
+        100% { transform: translateY(0) scale(1.01); }
+      }
+    </style>
+  <style>
+    @keyframes boss-flicker {
+      0%, 100% { opacity: 1; filter: brightness(1.1) drop-shadow(0 0 8px #fff); }
+      3% { opacity: 0.4; filter: brightness(0.7) drop-shadow(0 0 2px #fff); }
+      6% { opacity: 0.2; filter: brightness(0.5) drop-shadow(0 0 0 #fff); }
+      7% { opacity: 0.7; filter: brightness(1.2) drop-shadow(0 0 12px #fff); }
+      8% { opacity: 0.3; filter: brightness(0.6) drop-shadow(0 0 2px #fff); }
+      9% { opacity: 0.8; filter: brightness(1.1) drop-shadow(0 0 8px #fff); }
+      10% { opacity: 0.5; filter: brightness(0.8) drop-shadow(0 0 4px #fff); }
+      11% { opacity: 1; filter: brightness(1.3) drop-shadow(0 0 16px #fff); }
+      20% { opacity: 0.6; filter: brightness(0.7) drop-shadow(0 0 2px #fff); }
+      22% { opacity: 1; filter: brightness(1.1) drop-shadow(0 0 8px #fff); }
+      60% { opacity: 0.9; filter: brightness(0.9) drop-shadow(0 0 6px #fff); }
+      62% { opacity: 0.3; filter: brightness(0.5) drop-shadow(0 0 2px #fff); }
+      65% { opacity: 1; filter: brightness(1.2) drop-shadow(0 0 12px #fff); }
+      80% { opacity: 0.7; filter: brightness(0.8) drop-shadow(0 0 4px #fff); }
+      82% { opacity: 1; filter: brightness(1.1) drop-shadow(0 0 8px #fff); }
+    }
+    .boss-flicker {
+      display: inline-block;
+      animation: boss-flicker 4.5s infinite;
+    }
+  </style>
+  <%= render 'shared/navbar' %>
+  <div class="hub-container">
+    <div class="hub-bg" style="background-image: url('<%= asset_path('background/final_bg.png') %>');">
+      <div class="hub-overlay">
+        <div class="hub-content">
+          <div style="position: absolute; top: 24px; left: 24px; z-index: 10;">
+            <%= link_to '←', hub_path, class: 'btn btn-secondary', style: 'font-size: 1.2em; font-weight: 700; padding: 2px 18px 2px 14px; border-radius: 7px; box-shadow: 0 0 4px #222; line-height: 1.1; min-width: 36px; min-height: 32px; display: inline-flex; align-items: center; justify-content: center;' %>
+          </div>
+          <h1 class="hub-title">เลือกดันเจี้ยนไฟนอล</h1>
+          <p class="hub-subtitle">กรุณาเลือกศาสตราจารย์ที่ต้องการต่อสู้</p>
+          <div class="dungeon-list" style="display: flex; gap: 32px; justify-content: center;">
+            <div class="dungeon-option" style="text-align: center; min-width: 240px; max-width: 240px; position: relative;">
+              <h2 style="color: #1a3cff; font-weight: bold; font-size: 1.5em; letter-spacing: 2px; text-shadow: 0 0 12px #1a3cff, 2px 2px 8px #000; position: relative; z-index: 2;">
+                <span class="boss-flicker" style="background: #000c2c; padding: 4px 16px; border-radius: 8px; box-shadow: 0 0 16px #1a3cff; color: #6ec6ff;">ศาสตราจารย์แคล</span>
+              </h2>
+              <div style="position: relative; margin-bottom: 8px; width: 200px; height: 240px; display: flex; align-items: center; justify-content: center; margin-left: auto; margin-right: auto; background: rgba(0,0,0,0.10); border-radius: 18px;">
+                <img src="<%= asset_path('boss/Professor_Calculus___Awakened_Infinity.png') %>" alt="Professor Calculus" class="boss-img-animate" style="max-width: 180px; max-height: 220px; border: none; border-radius: 16px; box-shadow: 0 0 32px #1a3cff, 0 0 16px #000; filter: brightness(0.9) contrast(1.2) drop-shadow(0 0 16px #6ec6ff);">
+                <!-- Animated blue shadow -->
+                <div style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;">
+                  <svg width="100%" height="100%" style="position: absolute; left: 0; top: 0;">
+                    <filter id="blue-glow" x="-50%" y="-50%" width="200%" height="200%">
+                      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+                      <feMerge>
+                        <feMergeNode in="coloredBlur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                      </feMerge>
+                    </filter>
+                    <rect x="0" y="0" width="100%" height="100%" fill="none" stroke="#1a3cff" stroke-width="8" stroke-dasharray="16 8" opacity="0.8" filter="url(#blue-glow)" />
+                  </svg>
+                </div>
+                <div style="position: absolute; bottom: -28px; left: 50%; transform: translateX(-50%); color: #6ec6ff; font-size: 1.4em; font-family: 'Orbitron', 'Creepster', cursive; text-shadow: 0 0 16px #1a3cff, 2px 2px 8px #000; font-weight: bold; letter-spacing: 2px; background: rgba(0,12,44,0.8); padding: 4px 18px; border-radius: 10px; border: 2px solid #1a3cff; z-index: 2;">Awakened Infinity</div>
+              </div>
+              <button id="enter-boss-fight-btn" class="btn btn-primary enter-boss-fight-btn" data-boss="cal" style="margin-top: 16px; box-shadow: 0 0 12px #1a3cff, 0 0 4px #6ec6ff; font-size: 1.1em; font-weight: bold; background: #1a3cff; border-color: #1a3cff;">เข้าสอบ</button>
+
+              <!-- Modal -->
+              <div id="boss-fight-modal" style="display:none; position:fixed; z-index:9999; left:0; top:0; width:100vw; height:100vh; background:rgba(0,0,0,0.45); align-items:center; justify-content:center;">
+                <div style="background:#222; color:#fff; border-radius:16px; padding:32px 28px; min-width:320px; max-width:90vw; box-shadow:0 0 24px #000; text-align:center; position:relative;">
+                  <h3 style="color:#ffcc00; margin-bottom:18px;">ยืนยันการเข้าสู้บอส</h3>
+                  <p style="font-size:1.1em;">ต้องใช้ <b>1000 เหรียญ</b> เพื่อเข้าสู้กับศาสตราจารย์แคล<br>คุณต้องการดำเนินการต่อหรือไม่?</p>
+                  <div id="boss-fight-modal-error" style="color:#ff4444; margin:10px 0 0 0; display:none;"></div>
+                  <div style="margin-top:22px; display:flex; gap:16px; justify-content:center;">
+                    <button id="confirm-boss-fight" class="btn btn-success">ยืนยัน</button>
+                    <button id="cancel-boss-fight" class="btn btn-secondary">ยกเลิก</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="dungeon-option" style="text-align: center; min-width: 240px; position: relative;">
+              <h2 style="color: #ff1a1a; font-weight: bold; font-size: 1.5em; letter-spacing: 2px; text-shadow: 0 0 12px #ff1a1a, 2px 2px 8px #000; position: relative; z-index: 2;">
+                <span class="boss-flicker" style="background: #000; padding: 4px 16px; border-radius: 8px; box-shadow: 0 0 16px #b10000; color: #ff1a1a;">ศาสตราจารย์คอมไพลเลอร์</span>
+              </h2>
+              <div style="position: relative; margin-bottom: 8px; width: 200px; height: 240px; display: flex; align-items: center; justify-content: center; margin-left: auto; margin-right: auto; background: rgba(0,0,0,0.10); border-radius: 18px;">
+                <img src="<%= asset_path('boss/Professor_Compiler_Fatal_Error_Mode.png') %>" alt="Professor Compiler" class="boss-img-animate" style="max-width: 180px; max-height: 220px; border: none; border-radius: 16px; box-shadow: 0 0 32px #b10000, 0 0 16px #000; filter: brightness(0.8) contrast(1.3) drop-shadow(0 0 12px #ff1a1a);">
+                <!-- Animated shadow -->
+                <div style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;">
+                  <svg width="100%" height="100%" style="position: absolute; left: 0; top: 0;">
+                    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+                      <feMerge>
+                        <feMergeNode in="coloredBlur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                      </feMerge>
+                    </filter>
+                    <rect x="0" y="0" width="100%" height="100%" fill="none" stroke="#ff1a1a" stroke-width="8" stroke-dasharray="16 8" opacity="0.8" filter="url(#glow)" />
+                  </svg>
+                </div>
+                <div style="position: absolute; bottom: -28px; left: 50%; transform: translateX(-50%); color: #ff1a1a; font-size: 1.4em; font-family: 'Creepster', cursive; text-shadow: 0 0 16px #b10000, 2px 2px 8px #000; font-weight: bold; letter-spacing: 2px; background: rgba(0,0,0,0.7); padding: 4px 18px; border-radius: 10px; border: 2px solid #b10000; z-index: 2;">Fatal Error Mode</div>
+              </div>
+              <button class="btn btn-danger enter-boss-fight-btn" data-boss="compiler" style="margin-top: 16px; box-shadow: 0 0 12px #b10000, 0 0 4px #ff1a1a; font-size: 1.1em; font-weight: bold; background: #b10000; border-color: #b10000;">เข้าสอบ</button>
+            </div>
+            <div class="dungeon-option" style="text-align: center; min-width: 240px; position: relative;">
+              <h2 style="color: #00b36b; font-weight: bold; font-size: 1.5em; letter-spacing: 2px; text-shadow: 0 0 12px #00b36b, 2px 2px 8px #000; position: relative; z-index: 2;">
+                <span class="boss-flicker" style="background: #00210d; padding: 4px 16px; border-radius: 8px; box-shadow: 0 0 16px #00b36b; color: #7fffd4;">ศาสตราจารย์เครือข่าย</span>
+              </h2>
+              <div style="position: relative; margin-bottom: 8px; width: 200px; height: 240px; display: flex; align-items: center; justify-content: center; margin-left: auto; margin-right: auto; background: rgba(0,0,0,0.10); border-radius: 18px;">
+                <img src="<%= asset_path('boss/Professor_network_Server Overload.png') %>" alt="Professor Network" class="boss-img-animate" style="max-width: 180px; max-height: 220px; border: none; border-radius: 16px; box-shadow: 0 0 32px #00b36b, 0 0 16px #000; filter: brightness(0.92) contrast(1.18) drop-shadow(0 0 16px #7fffd4);">
+                <!-- Animated green shadow -->
+                <div style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;">
+                  <svg width="100%" height="100%" style="position: absolute; left: 0; top: 0;">
+                    <filter id="green-glow" x="-50%" y="-50%" width="200%" height="200%">
+                      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+                      <feMerge>
+                        <feMergeNode in="coloredBlur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                      </feMerge>
+                    </filter>
+                    <rect x="0" y="0" width="100%" height="100%" fill="none" stroke="#00b36b" stroke-width="8" stroke-dasharray="16 8" opacity="0.8" filter="url(#green-glow)" />
+                  </svg>
+                </div>
+                <div style="position: absolute; bottom: -28px; left: 50%; transform: translateX(-50%); color: #7fffd4; font-size: 1.4em; font-family: 'Orbitron', 'Creepster', cursive; text-shadow: 0 0 16px #00b36b, 2px 2px 8px #000; font-weight: bold; letter-spacing: 2px; background: rgba(0,33,13,0.8); padding: 4px 18px; border-radius: 10px; border: 2px solid #00b36b; z-index: 2;">Server Overload</div>
+              </div>
+              <button class="btn btn-success enter-boss-fight-btn" data-boss="network" style="margin-top: 16px; box-shadow: 0 0 12px #00b36b, 0 0 4px #7fffd4; font-size: 1.1em; font-weight: bold; background: #00b36b; border-color: #00b36b;">เข้าสอบ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

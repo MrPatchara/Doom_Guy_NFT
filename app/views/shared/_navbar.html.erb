@@ -1,0 +1,472 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-brand">
+      <a href="<%= root_path %>">
+        <span class="torch left-torch">🔥</span>
+        <span class="logo-text">DOOM</span>
+        <span class="torch right-torch">🔥</span>
+      </a>
+    </div>
+
+    <button class="navbar-toggle" id="navbar-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="navbar-menu" id="navbar-menu">
+      <div class="navbar-links">
+        <a href="<%= root_path %>" class="nav-link <%= 'active' if current_page?(root_path) %>">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-text">Home</span>
+        </a>
+        
+        <a href="<%= dashboard_path %>" class="nav-link <%= 'active' if current_page?(dashboard_path) %>">
+          <span class="nav-icon">⛏️</span>
+          <span class="nav-text">Mining</span>
+        </a>
+        
+        <a href="<%= leaderboard_path %>" class="nav-link <%= 'active' if current_page?(leaderboard_path) %>">
+          <span class="nav-icon">🏆</span>
+          <span class="nav-text">Top</span>
+        </a>
+        
+        <a href="<%= wallet_path %>" class="nav-link <%= 'active' if current_page?(wallet_path) %>">
+          <span class="nav-icon">👛</span>
+          <span class="nav-text">Wallet</span>
+        </a>
+      </div>
+
+      <div class="navbar-wallet">
+        <% if session[:wallet_address].present? %>
+          <div class="wallet-connected">
+            <span class="wallet-status-dot"></span>
+            <span class="wallet-address-short">
+              <%= session[:wallet_address][0,4] %>..<%= session[:wallet_address][-4,4] %>
+            </span>
+            <span class="wallet-balance" id="wallet-balance-navbar">
+              <%= number_with_delimiter((session[:wallet_balance] || 0).to_i, delimiter: ',') %> DOOM
+            </span>
+            <button id="logout-btn" class="btn-logout">
+              <span class="btn-icon">🚪</span>
+              Logout
+            </button>
+          </div>
+          <script>
+            function refreshNavbarBalance() {
+              fetch('/wallet_status')
+                .then(res => res.json())
+                .then(data => {
+                  if(data.connected && data.wallet_address) {
+                    fetch('/debug_wallet_status')
+                      .then(res => res.json())
+                      .then(info => {
+                        if(info.db_character && info.db_character.balance !== undefined) {
+                          document.getElementById('wallet-balance-navbar').textContent =
+                            Math.floor(info.db_character.balance).toLocaleString() + ' DOOM';
+                        }
+                      });
+                  }
+                });
+            }
+            window.addEventListener('pageshow', function(event) {
+              refreshNavbarBalance();
+            });
+          </script>
+        <% else %>
+          <button id="navbar-connect-btn" class="btn-connect">
+            <span class="btn-icon">🦊</span>
+            Connect Wallet
+          </button>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+  .navbar {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .navbar-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+  }
+
+  .navbar-brand a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #333;
+    font-size: 1.5em;
+    font-weight: bold;
+  }
+
+  .logo-icon {
+    font-size: 1.3em;
+  }
+
+  .navbar-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+  }
+
+  .navbar-toggle span {
+    width: 25px;
+    height: 3px;
+    background: #333;
+    border-radius: 3px;
+    transition: all 0.3s;
+  }
+
+  .navbar-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .navbar-links {
+    display: flex;
+    gap: 10px;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    text-decoration: none;
+    color: #666;
+    border-radius: 8px;
+    transition: all 0.3s;
+    font-weight: 500;
+  }
+
+  .nav-link:hover {
+    border-color: var(--color-glow-red);
+    background-color: var(--color-crimson);
+    color: var(--color-off-white);
+    box-shadow: var(--glow-shadow);
+  }
+
+  .nav-link.active {
+    border-color: var(--color-glow-red);
+    background-color: var(--color-crimson);
+    color: var(--color-off-white);
+    box-shadow: var(--glow-shadow);
+    font-weight: bold;
+  }
+
+  .nav-icon {
+    font-size: 1.2em;
+  }
+
+  .navbar-wallet {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+  }
+
+  .wallet-connected {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    background: rgba(61, 26, 26, 0.3);
+    border-radius: 4px;
+    border: 1px solid var(--color-burnt-orange);
+    font-size: 9px;
+  }
+
+  .wallet-status-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--color-subtle-yellow);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  .wallet-address-short {
+    font-family: monospace;
+    color: var(--color-light-gray);
+    font-size: 8px;
+    white-space: nowrap;
+  }
+
+  .wallet-balance {
+    font-weight: bold;
+    color: var(--color-subtle-yellow);
+    padding-left: 6px;
+    padding-right: 6px;
+    border-left: 1px solid var(--color-burnt-orange);
+    white-space: nowrap;
+  }
+
+  .btn-logout {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 4px 8px;
+    background: var(--color-crimson);
+    color: var(--color-off-white);
+    border: 1px solid var(--color-glow-red);
+    border-radius: 3px;
+    font-size: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-left: 6px;
+    white-space: nowrap;
+  }
+
+  .btn-logout:hover {
+    background: var(--color-bright-red);
+    box-shadow: var(--glow-shadow);
+  }
+
+  .btn-connect {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    background: var(--color-crimson);
+    color: var(--color-off-white);
+    border: 2px solid var(--color-glow-red);
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: var(--glow-shadow);
+    white-space: nowrap;
+  }
+
+  .btn-connect:hover {
+    background: var(--color-bright-red);
+    box-shadow: var(--strong-glow);
+    transform: scale(1.1);
+  }
+
+  .btn-icon {
+    font-size: 10px;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .navbar-toggle {
+      display: flex;
+    }
+
+    .navbar-menu {
+      position: absolute;
+      top: 70px;
+      left: 0;
+      right: 0;
+      background: var(--color-dark-red);
+      border-bottom: 3px solid var(--color-crimson);
+      flex-direction: column;
+      justify-content: flex-start !important;
+      padding: 20px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      display: none;
+      gap: 15px;
+    }
+
+    .navbar-menu.active {
+      display: flex;
+    }
+
+    .navbar-links {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .nav-link {
+      width: 100%;
+      justify-content: flex-start;
+    }
+
+    .navbar-wallet {
+      width: 100%;
+    }
+
+    .wallet-connected {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .btn-connect {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  /* Global button styles */
+  .btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .btn-secondary {
+    background: #6c757d;
+    color: white;
+  }
+
+  .btn-secondary:hover {
+    background: #5a6268;
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+</style>
+
+<script>
+  // Mobile menu toggle
+  document.getElementById('navbar-toggle')?.addEventListener('click', function() {
+    const menu = document.getElementById('navbar-menu');
+    menu.classList.toggle('active');
+  });
+
+  // Close menu when clicking outside
+  document.addEventListener('click', function(e) {
+    const navbar = document.querySelector('.navbar');
+    const menu = document.getElementById('navbar-menu');
+    const toggle = document.getElementById('navbar-toggle');
+    
+    if (navbar && !navbar.contains(e.target)) {
+      menu?.classList.remove('active');
+    }
+  });
+
+  // Logout button handler
+  document.addEventListener('DOMContentLoaded', function() {
+    const logoutBtn = document.getElementById('logout-btn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', async function(e) {
+        e.preventDefault();
+        try {
+          const response = await fetch('/disconnect_wallet', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-CSRF-Token': document.querySelector('[name="csrf-token"]').content
+            }
+          });
+          const data = await response.json();
+          if (data.success) {
+            window.location.href = '/';
+          }
+        } catch (error) {
+          console.error('Logout error:', error);
+          alert('เกิดข้อผิดพลาดในการ logout');
+        }
+      });
+    }
+
+    // --- Update wallet balance in navbar after connect ---
+    async function updateNavbarBalance() {
+      try {
+        const resp = await fetch('/wallet/latest_balance');
+        const data = await resp.json();
+        const el = document.getElementById('wallet-balance-navbar');
+        if (el && data.balance !== undefined) {
+          el.textContent = `${Number(data.balance).toLocaleString()} DOOM`;
+        }
+      } catch (e) {
+        // ignore
+      }
+    }
+
+    // Connect Wallet button in navbar
+    const navbarConnectBtn = document.getElementById('navbar-connect-btn');
+    if (navbarConnectBtn) {
+      navbarConnectBtn.addEventListener('click', async function(e) {
+        e.preventDefault();
+        if (typeof window.ethereum !== 'undefined') {
+          try {
+            const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+            const currentAccount = accounts[0];
+            const response = await fetch('/connect_wallet', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-Token': document.querySelector('[name="csrf-token"]').content
+              },
+              body: JSON.stringify({ wallet_address: currentAccount })
+            });
+            const data = await response.json();
+            if (data.success) {
+              await updateNavbarBalance(); // ดึงยอดเหรียญมาโชว์ทันที
+              // เปลี่ยนปุ่ม/DOM เป็นสถานะเชื่อมต่อ (optionally reload or update UI)
+              window.location.reload(); // ถ้าอยากให้เปลี่ยนปุ่มเป็น logout เลย ให้ reload
+            }
+          } catch (error) {
+            console.error('Error connecting to MetaMask:', error);
+            alert('เกิดข้อผิดพลาดในการเชื่อมต่อ MetaMask');
+          }
+        } else {
+          alert('กรุณาติดตั้ง MetaMask ก่อนใช้งาน!\n\nDownload at: https://metamask.io');
+        }
+      });
+    }
+  });
+</script>

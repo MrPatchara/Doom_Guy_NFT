@@ -1,0 +1,211 @@
+<div class="main-layout">
+  <%= render 'shared/navbar' %>
+
+  <div class="hub-container">
+    <div class="hub-bg" style="background-image: url('<%= asset_path('background/Engineering Dungeon Hub.png') %>');">
+      <div class="hub-overlay">
+        <div class="hub-content">
+          <h1 class="hub-title">ฐานบัญชาการเด็กวิศวะ</h1>
+          <p class="hub-subtitle">เลือกภารกิจปราบอาจารย์ประจำรายวิชา</p>
+
+          <div class="hub-hero">
+            <div class="hero-section">
+              <div class="hero-avatar">
+                <% if @character&.gender == 'female' %>
+                  <%= image_tag 'actor/female.png', alt: 'Female' %>
+                <% else %>
+                  <%= image_tag 'actor/male.png', alt: 'Male' %>
+                <% end %>
+              </div>
+              <div class="hero-name"><%= @character&.character_name || 'Unknown' %></div>
+            </div>
+
+            <% if @character %>
+              <% bonuses = @character.equipment_bonuses %>
+              <div class="hero-stats">
+                <div class="stat-item" data-label="เลเวล">
+                  <span class="stat-label">LV</span>
+                  <span class="stat-value"><%= @character.level || 1 %></span>
+                </div>
+                <div class="stat-item" data-label="พลังชีวิต">
+                  <span class="stat-emoji">❤️</span>
+                  <span class="stat-value">
+                    <%= @character.hp || 50 %>
+                    <% if bonuses[:hp] > 0 %>
+                      <span class="stat-bonus-hub">+<%= bonuses[:hp] %></span>
+                    <% end %>
+                  </span>
+                </div>
+                <div class="stat-item" data-label="โจมตี">
+                  <span class="stat-emoji">⚔️</span>
+                  <span class="stat-value">
+                    <%= @character.base_attack || 5 %>
+                    <% if bonuses[:attack] > 0 %>
+                      <span class="stat-bonus-hub">+<%= bonuses[:attack] %></span>
+                    <% end %>
+                  </span>
+                </div>
+                <div class="stat-item" data-label="ป้องกัน">
+                  <span class="stat-emoji">🛡️</span>
+                  <span class="stat-value">
+                    <%= @character.base_defend || 3 %>
+                    <% if bonuses[:defend] > 0 %>
+                      <span class="stat-bonus-hub">+<%= bonuses[:defend] %></span>
+                    <% end %>
+                  </span>
+                </div>
+                <div class="stat-item" data-label="พลังสมอง">
+                  <span class="stat-emoji">🧠</span>
+                  <span class="stat-value">
+                    <%= @character.brain || 5 %>
+                    <% if bonuses[:brain] > 0 %>
+                      <span class="stat-bonus-hub">+<%= bonuses[:brain] %></span>
+                    <% end %>
+                  </span>
+                </div>
+                <div class="stat-item" data-label="ค่าความรู้">
+                  <span class="stat-emoji">📚</span>
+                  <span class="stat-value">
+                    <%= @character.knowledge || 5 %>
+                    <% if bonuses[:knowledge] > 0 %>
+                      <span class="stat-bonus-hub">+<%= bonuses[:knowledge] %></span>
+                    <% end %>
+                  </span>
+                </div>
+                <div class="stat-item" data-label="พลังเขียนโค้ด">
+                  <span class="stat-emoji">💻</span>
+                  <span class="stat-value">
+                    <%= @character.coding || 5 %>
+                    <% if bonuses[:coding] > 0 %>
+                      <span class="stat-bonus-hub">+<%= bonuses[:coding] %></span>
+                    <% end %>
+                  </span>
+                </div>
+                <div class="stat-item" data-label="อัลกอริทึม">
+                  <span class="stat-emoji">🔢</span>
+                  <span class="stat-value">
+                    <%= @character.algorithm || 5 %>
+                    <% if bonuses[:algorithm] > 0 %>
+                      <span class="stat-bonus-hub">+<%= bonuses[:algorithm] %></span>
+                    <% end %>
+                  </span>
+                </div>
+                <div class="stat-item" data-label="คาเฟอีนในเลือด">
+                  <span class="stat-emoji">☕</span>
+                  <span class="stat-value">
+                    <%= @character.caffeine || 5 %>
+                    <% if bonuses[:caffeine] > 0 %>
+                      <span class="stat-bonus-hub">+<%= bonuses[:caffeine] %></span>
+                    <% end %>
+                  </span>
+                </div>
+                <div class="stat-item" data-label="โชค">
+                  <span class="stat-emoji">✨</span>
+                  <span class="stat-value">
+                    <%= @character.luck || 5 %>
+                    <% if bonuses[:luck] > 0 %>
+                      <span class="stat-bonus-hub">+<%= bonuses[:luck] %></span>
+                    <% end %>
+                  </span>
+                </div>
+              </div>
+            <% else %>
+              <div class="hero-stats">
+                <div class="stat-item" data-label="เลเวล">
+                  <span class="stat-label">LV</span>
+                  <span class="stat-value">1</span>
+                </div>
+                <div class="stat-item" data-label="พลังชีวิต">
+                  <span class="stat-emoji">❤️</span>
+                  <span class="stat-value">50</span>
+                </div>
+                <div class="stat-item" data-label="โจมตี">
+                  <span class="stat-emoji">⚔️</span>
+                  <span class="stat-value">5</span>
+                </div>
+                <div class="stat-item" data-label="ป้องกัน">
+                  <span class="stat-emoji">🛡️</span>
+                  <span class="stat-value">3</span>
+                </div>
+                <div class="stat-item" data-label="พลังสมอง">
+                  <span class="stat-emoji">🧠</span>
+                  <span class="stat-value">5</span>
+                </div>
+                <div class="stat-item" data-label="ค่าความรู้">
+                  <span class="stat-emoji">📚</span>
+                  <span class="stat-value">5</span>
+                </div>
+                <div class="stat-item" data-label="พลังเขียนโค้ด">
+                  <span class="stat-emoji">💻</span>
+                  <span class="stat-value">5</span>
+                </div>
+                <div class="stat-item" data-label="อัลกอริทึม">
+                  <span class="stat-emoji">🔢</span>
+                  <span class="stat-value">5</span>
+                </div>
+                <div class="stat-item" data-label="คาเฟอีนในเลือด">
+                  <span class="stat-emoji">☕</span>
+                  <span class="stat-value">5</span>
+                </div>
+                <div class="stat-item" data-label="โชค">
+                  <span class="stat-emoji">✨</span>
+                  <span class="stat-value">5</span>
+                </div>
+              </div>
+            <% end %>
+          </div>
+
+          <div class="hub-sections">
+            <div class="hub-section">
+              <div class="hub-section-title"><span class="section-icon torch-left">🔥</span>การต่อสู้<span class="section-icon torch-right">🔥</span></div>
+              <div class="hub-grid">
+                <a class="hub-tile difficulty-easy" href="<%= training_room_path %>">
+                  <div class="tile-title">ฝึกซ้อม</div>
+                  <div class="tile-desc">ฝึกฝนทักษะของคุณ</div>
+                </a>
+                <a class="hub-tile difficulty-medium" href="<%= select_boss_mid_dungeon_path %>">
+                  <div class="tile-title">ดันเจี้ยน สอบมิดเทอม</div>
+                  <div class="tile-desc">เผชิญหน้ากับศัตรูที่แข็งแกร่ง</div>
+                </a>
+                <a class="hub-tile difficulty-hard" href="<%= select_boss_final_dungeon_path %>">
+                  <div class="tile-title">ดันเจี้ยน สอบไฟนอล</div>
+                  <div class="tile-desc">เอาชนะอาจารย์ (BOSS) ประจําวิชา</div>
+                </a>
+                <a class="hub-tile difficulty-pvp" href="#">
+                  <div class="tile-title">ต่อสู้กับผู้เล่น 1 VS 1</div>
+                  <div class="tile-desc">สู้รบกับผู้เล่นอื่น</div>
+                </a>
+              </div>
+            </div>
+
+            <div class="hub-section">
+              <div class="hub-section-title"><span class="section-icon coin">💰</span>ตัวละคร & กระเป๋าเงิน<span class="section-icon coin coin-right">🪙</span></div>
+              <div class="hub-grid">
+                <a class="hub-tile" href="<%= inventory_path %>">
+                  <div class="tile-title">ตัวละคร</div>
+                  <div class="tile-desc">ดูสถิติ & อุปกรณ์</div>
+                </a>
+                <a class="hub-tile" href="<%= pluse_equipment_path %>">
+                  <div class="tile-title">เสริมแกร่งอุปกรณ์</div>
+                  <div class="tile-desc">ติดตั้งและอัพเกรดอุปกรณ์</div>
+                </a>
+                <a class="hub-tile" href="<%= gacha_shop_path %>">
+                  <div class="tile-title">ร้านค้า</div>
+                  <div class="tile-desc">ซื้อกล่องสุ่ม (กาชา)</div>
+                </a>
+                <a class="hub-tile" href="#">
+                  <div class="tile-title">ตลาด</div>
+                  <div class="tile-desc">สนทนาซื้อขายกับผู้เล่นอื่น</div>
+                </a>
+                <a class="hub-tile" href="<%= about_path %>">
+                  <div class="tile-title">ABOUT</div>
+                  <div class="tile-desc">เกี่ยวกับโปรเจคนี้</div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,890 @@
+<div class="main-layout">
+  <%= render 'shared/navbar' %>
+
+  <div class="inventory-container">
+    <div class="inventory-bg" style="background-image: url('<%= asset_path('background/Inventory & Character Screen – Engineering Locker Room.png') %>');">
+      <div class="inventory-overlay">
+        <div class="inventory-content">
+          <!-- Main Layout: Left (Character + Stats) | Right (Equipment + Inventory) -->
+          <div class="inventory-main-layout">
+            <!-- Left Side: Character Info + Stats -->
+            <div class="left-panel">
+              <div class="back-top">
+                <%= link_to hub_path, class: "btn-back" do %>
+                  <span>← กลับ</span>
+                <% end %>
+              </div>
+
+              <!-- Character Info Section -->
+              <div class="character-info-box">
+                <div class="character-avatar-large">
+                  <% if @character.gender == 'female' %>
+                    <%= image_tag 'actor/female.png', alt: 'Female Character' %>
+                  <% else %>
+                    <%= image_tag 'actor/male.png', alt: 'Male Character' %>
+                  <% end %>
+                </div>
+                <div class="character-details">
+                  <h2 class="character-name-large"><%= @character.character_name %></h2>
+                  <div class="character-level">Level <%= @character.level %></div>
+                  <div class="character-wallet">
+                    <span class="wallet-label">Wallet:</span>
+                    <span class="wallet-address"><%= @character.wallet_address[0..5] %>....<%= @character.wallet_address[-4..-1] %></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stats Grid Below -->
+              <% bonuses = @character.equipment_bonuses %>
+              <div class="stats-grid-vertical">
+                <div class="stat-box">
+                  <div class="stat-icon">❤️</div>
+                  <div class="stat-name">HP</div>
+                  <div class="stat-number">
+                    <%= @character.hp %>
+                    <% if bonuses[:hp] > 0 %>
+                      <span class="stat-bonus">+<%= bonuses[:hp] %></span>
+                    <% end %>
+                  </div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-icon">⚔️</div>
+                  <div class="stat-name">ATK</div>
+                  <div class="stat-number">
+                    <%= @character.base_attack %>
+                    <% if bonuses[:attack] > 0 %>
+                      <span class="stat-bonus">+<%= bonuses[:attack] %></span>
+                    <% end %>
+                  </div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-icon">🛡️</div>
+                  <div class="stat-name">DEF</div>
+                  <div class="stat-number">
+                    <%= @character.base_defend %>
+                    <% if bonuses[:defend] > 0 %>
+                      <span class="stat-bonus">+<%= bonuses[:defend] %></span>
+                    <% end %>
+                  </div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-icon">🧠</div>
+                  <div class="stat-name">สมอง</div>
+                  <div class="stat-number">
+                    <%= @character.brain %>
+                    <% if bonuses[:brain] > 0 %>
+                      <span class="stat-bonus">+<%= bonuses[:brain] %></span>
+                    <% end %>
+                  </div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-icon">📚</div>
+                  <div class="stat-name">ความรู้</div>
+                  <div class="stat-number">
+                    <%= @character.knowledge %>
+                    <% if bonuses[:knowledge] > 0 %>
+                      <span class="stat-bonus">+<%= bonuses[:knowledge] %></span>
+                    <% end %>
+                  </div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-icon">💻</div>
+                  <div class="stat-name">โค้ด</div>
+                  <div class="stat-number">
+                    <%= @character.coding %>
+                    <% if bonuses[:coding] > 0 %>
+                      <span class="stat-bonus">+<%= bonuses[:coding] %></span>
+                    <% end %>
+                  </div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-icon">🔢</div>
+                  <div class="stat-name">อัลก.</div>
+                  <div class="stat-number">
+                    <%= @character.algorithm %>
+                    <% if bonuses[:algorithm] > 0 %>
+                      <span class="stat-bonus">+<%= bonuses[:algorithm] %></span>
+                    <% end %>
+                  </div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-icon">☕</div>
+                  <div class="stat-name">คาเฟอีน</div>
+                  <div class="stat-number">
+                    <%= @character.caffeine %>
+                    <% if bonuses[:caffeine] > 0 %>
+                      <span class="stat-bonus">+<%= bonuses[:caffeine] %></span>
+                    <% end %>
+                  </div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-icon">✨</div>
+                  <div class="stat-name">โชค</div>
+                  <div class="stat-number">
+                    <%= @character.luck %>
+                    <% if bonuses[:luck] > 0 %>
+                      <span class="stat-bonus">+<%= bonuses[:luck] %></span>
+                    <% end %>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: Equipment + Inventory -->
+            <div class="right-panel">
+              <!-- Equipment Section -->
+              <div class="equipment-section-vertical">
+                <h3 class="section-title-small">อุปกรณ์ที่สวมใส่</h3>
+                <div class="equipment-slots-vertical">
+                  <!-- Head -->
+                  <% if @equipped_head %>
+                    <div class="equipment-slot equipped-slot clickable"
+                         <%= raw equipment_data_attributes(@equipped_head, 'head').map { |k, v| "data-#{k}=\"#{v}\"" }.join(' ') %>
+                         onclick="showEquipmentDetail(this)">
+                      <% if @equipped_head.equipment.image_path %>
+                        <img src="/assets/<%= @equipped_head.equipment.image_path %>" alt="<%= @equipped_head.equipment.name %>" class="equipped-image" />
+                      <% end %>
+                      <div class="item-enhancement">+<%= @equipped_head.equipment.enhancement_level %></div>
+                    </div>
+                  <% else %>
+                    <div class="equipment-slot empty-slot">
+                      <div class="slot-icon">🎓</div>
+                      <div class="slot-info">
+                        <div class="slot-name">หมวก</div>
+                        <div class="slot-label">ว่าง</div>
+                      </div>
+                    </div>
+                  <% end %>
+
+                  <!-- Chest -->
+                  <% if @equipped_chest %>
+                    <div class="equipment-slot equipped-slot clickable"
+                         <%= raw equipment_data_attributes(@equipped_chest, 'chest').map { |k, v| "data-#{k}=\"#{v}\"" }.join(' ') %>
+                         onclick="showEquipmentDetail(this)">
+                      <% if @equipped_chest.equipment.image_path %>
+                        <img src="/assets/<%= @equipped_chest.equipment.image_path %>" alt="<%= @equipped_chest.equipment.name %>" class="equipped-image" />
+                      <% end %>
+                      <div class="item-enhancement">+<%= @equipped_chest.equipment.enhancement_level %></div>
+                    </div>
+                  <% else %>
+                    <div class="equipment-slot empty-slot">
+                      <div class="slot-icon">👕</div>
+                      <div class="slot-info">
+                        <div class="slot-name">เสื้อ</div>
+                        <div class="slot-label">ว่าง</div>
+                      </div>
+                    </div>
+                  <% end %>
+
+                  <!-- Legs -->
+                  <% if @equipped_legs %>
+                    <div class="equipment-slot equipped-slot clickable"
+                         <%= raw equipment_data_attributes(@equipped_legs, 'legs').map { |k, v| "data-#{k}=\"#{v}\"" }.join(' ') %>
+                         onclick="showEquipmentDetail(this)">
+                      <% if @equipped_legs.equipment.image_path %>
+                        <img src="/assets/<%= @equipped_legs.equipment.image_path %>" alt="<%= @equipped_legs.equipment.name %>" class="equipped-image" />
+                      <% end %>
+                      <div class="item-enhancement">+<%= @equipped_legs.equipment.enhancement_level %></div>
+                    </div>
+                  <% else %>
+                    <div class="equipment-slot empty-slot">
+                      <div class="slot-icon">👖</div>
+                      <div class="slot-info">
+                        <div class="slot-name">กางเกง</div>
+                        <div class="slot-label">ว่าง</div>
+                      </div>
+                    </div>
+                  <% end %>
+
+                  <!-- Feet -->
+                  <% if @equipped_feet %>
+                    <div class="equipment-slot equipped-slot clickable"
+                         <%= raw equipment_data_attributes(@equipped_feet, 'feet').map { |k, v| "data-#{k}=\"#{v}\"" }.join(' ') %>
+                         onclick="showEquipmentDetail(this)">
+                      <% if @equipped_feet.equipment.image_path %>
+                        <img src="/assets/<%= @equipped_feet.equipment.image_path %>" alt="<%= @equipped_feet.equipment.name %>" class="equipped-image" />
+                      <% end %>
+                      <div class="item-enhancement">+<%= @equipped_feet.equipment.enhancement_level %></div>
+                    </div>
+                  <% else %>
+                    <div class="equipment-slot empty-slot">
+                      <div class="slot-icon">👟</div>
+                      <div class="slot-info">
+                        <div class="slot-name">รองเท้า</div>
+                        <div class="slot-label">ว่าง</div>
+                      </div>
+                    </div>
+                  <% end %>
+
+                  <!-- Weapon -->
+                  <% if @equipped_weapon %>
+                    <div class="equipment-slot equipped-slot clickable"
+                         <%= raw equipment_data_attributes(@equipped_weapon, 'weapon').map { |k, v| "data-#{k}=\"#{v}\"" }.join(' ') %>
+                         onclick="showEquipmentDetail(this)">
+                      <% if @equipped_weapon.equipment.image_path %>
+                        <img src="/assets/<%= @equipped_weapon.equipment.image_path %>" alt="<%= @equipped_weapon.equipment.name %>" class="equipped-image" />
+                      <% end %>
+                      <div class="item-enhancement">+<%= @equipped_weapon.equipment.enhancement_level %></div>
+                    </div>
+                  <% else %>
+                    <div class="equipment-slot empty-slot">
+                      <div class="slot-icon">⚔️</div>
+                      <div class="slot-info">
+                        <div class="slot-name">อาวุธ</div>
+                        <div class="slot-label">ว่าง</div>
+                      </div>
+                    </div>
+                  <% end %>
+                </div>
+              </div>
+
+              <!-- Inventory Section -->
+              <div class="inventory-section-vertical">
+                <h3 class="section-title-small">กระเป๋าไอเทม</h3>
+                <div class="inventory-grid-vertical">
+                  <!-- Display actual inventory items -->
+                  <% @character_equipments.each do |char_eq| %>
+                    <div class="inventory-slot item-slot clickable" 
+                         data-character-equipment-id="<%= char_eq.id %>"
+                         data-equipment-id="<%= char_eq.equipment.id %>"
+                         data-equipment-name="<%= char_eq.equipment.name %>"
+                         data-equipment-type="<%= char_eq.equipment.equipment_type %>"
+                         data-rarity="<%= char_eq.equipment.rarity || '' %>"
+                         data-enhancement="<%= char_eq.equipment.enhancement_level %>"
+                         data-description="<%= char_eq.equipment.description %>"
+                         data-hp-bonus="<%= char_eq.equipment.hp_bonus || 0 %>"
+                         data-attack-bonus="<%= char_eq.equipment.attack_bonus || 0 %>"
+                         data-defend-bonus="<%= char_eq.equipment.defend_bonus || 0 %>"
+                         data-brain-bonus="<%= char_eq.equipment.brain_bonus || 0 %>"
+                         data-knowledge-bonus="<%= char_eq.equipment.knowledge_bonus || 0 %>"
+                         data-coding-bonus="<%= char_eq.equipment.coding_bonus || 0 %>"
+                         data-algorithm-bonus="<%= char_eq.equipment.algorithm_bonus || 0 %>"
+                         data-caffeine-bonus="<%= char_eq.equipment.caffeine_bonus || 0 %>"
+                         data-luck-bonus="<%= char_eq.equipment.luck_bonus || 0 %>"
+                         data-special-ability="<%= char_eq.equipment.special_ability %>"
+                         data-special-ability-description="<%= char_eq.equipment.special_ability_description %>"
+                         data-slot-type="inventory"
+                         onclick="showEquipmentDetail(this)"
+                         title="<%= char_eq.equipment.name %>">
+                      <% if char_eq.equipment.image_path %>
+                        <img src="/assets/<%= char_eq.equipment.image_path %>" alt="<%= char_eq.equipment.name %>" class="item-image" />
+                      <% else %>
+                        <div class="slot-empty-icon">📦</div>
+                      <% end %>
+                      <div class="item-enhancement">+<%= char_eq.equipment.enhancement_level %></div>
+                    </div>
+                  <% end %>
+                  
+                  <!-- Fill remaining slots with empty slots -->
+                  <% remaining_slots = 40 - @character_equipments.length %>
+                  <% remaining_slots.times do %>
+                    <div class="inventory-slot empty-slot">
+                      <div class="slot-empty-icon">📦</div>
+                    </div>
+                  <% end %>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Equipment Detail Modal -->
+<div id="equipmentModal" class="equipment-modal" style="display: none;">
+  <div class="modal-overlay" onclick="closeEquipmentModal()"></div>
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="modalEquipmentName">อุปกรณ์</h3>
+      <button class="modal-close" onclick="closeEquipmentModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-layout">
+        <div class="modal-left">
+          <div class="modal-equipment-image-small">
+            <img id="modalEquipmentImage" src="" alt="Equipment" />
+            <div class="modal-enhancement" id="modalEnhancement">+0</div>
+          </div>
+          <div class="modal-basic-info">
+            <div class="info-row">
+              <span class="info-label">ประเภท:</span>
+              <span id="modalEquipmentType">-</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Class:</span>
+              <span id="modalEquipmentClass">-</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">ระดับ:</span>
+              <span id="modalEquipmentLevel">+0</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-right">
+          <div class="modal-description">
+            <h4>รายละเอียด</h4>
+            <p id="modalDescription">-</p>
+          </div>
+          <div class="modal-stats">
+            <h4>สถานะที่เพิ่ม</h4>
+            <div id="modalStatsList" class="stats-list"></div>
+          </div>
+          <div class="modal-skill" id="modalSkillSection" style="display: none;">
+            <h4>ความสามารถพิเศษ</h4>
+            <div class="skill-info">
+              <div class="skill-name" id="modalSkillName">-</div>
+              <div class="skill-desc" id="modalSkillDesc">-</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button id="modalActionBtn" class="btn-equip" onclick="equipItem()">สวมใส่</button>
+      <button id="modalDeleteBtn" class="btn-delete" onclick="deleteItem()">ทิ้ง</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentEquipmentData = null;
+
+function showEquipmentDetail(element) {
+  const charEquipId = element.dataset.characterEquipmentId;
+  const equipmentId = element.dataset.equipmentId;
+  const equipmentName = element.dataset.equipmentName;
+  const equipmentType = element.dataset.equipmentType;
+  const enhancement = element.dataset.enhancement;
+  const rarity = element.dataset.rarity || '';
+  const slotType = element.dataset.slotType;
+  const imagePath = element.querySelector('img')?.src || '';
+  
+  // Get additional data
+  const description = element.dataset.description || 'ไม่มีคำอธิบาย';
+  const hpBonus = parseInt(element.dataset.hpBonus) || 0;
+  const attackBonus = parseInt(element.dataset.attackBonus) || 0;
+  const defendBonus = parseInt(element.dataset.defendBonus) || 0;
+  const brainBonus = parseInt(element.dataset.brainBonus) || 0;
+  const knowledgeBonus = parseInt(element.dataset.knowledgeBonus) || 0;
+  const codingBonus = parseInt(element.dataset.codingBonus) || 0;
+  const algorithmBonus = parseInt(element.dataset.algorithmBonus) || 0;
+  const caffeineBonus = parseInt(element.dataset.caffeineBonus) || 0;
+  const luckBonus = parseInt(element.dataset.luckBonus) || 0;
+  const specialAbility = element.dataset.specialAbility || '';
+  const specialAbilityDesc = element.dataset.specialAbilityDescription || '';
+
+  currentEquipmentData = {
+    charEquipId,
+    equipmentId,
+    equipmentName,
+    equipmentType,
+    enhancement,
+    slotType,
+    imagePath
+  };
+
+  // Update modal content
+  document.getElementById('modalEquipmentName').textContent = equipmentName;
+  document.getElementById('modalEquipmentImage').src = imagePath;
+  document.getElementById('modalEnhancement').textContent = `+${enhancement}`;
+  document.getElementById('modalEquipmentType').textContent = equipmentType;
+  const classText = rarity ? (rarity.charAt(0).toUpperCase() + rarity.slice(1)) : '-';
+  document.getElementById('modalEquipmentClass').textContent = classText;
+  document.getElementById('modalEquipmentLevel').textContent = `+${enhancement}`;
+  document.getElementById('modalDescription').textContent = description;
+
+  // Build stats list
+  const statsListEl = document.getElementById('modalStatsList');
+  statsListEl.innerHTML = '';
+  
+  const stats = [
+    { icon: '❤️', name: 'HP', value: hpBonus },
+    { icon: '⚔️', name: 'ATK', value: attackBonus },
+    { icon: '🛡️', name: 'DEF', value: defendBonus },
+    { icon: '🧠', name: 'สมอง', value: brainBonus },
+    { icon: '📚', name: 'ความรู้', value: knowledgeBonus },
+    { icon: '💻', name: 'โค้ด', value: codingBonus },
+    { icon: '🔢', name: 'อัลก.', value: algorithmBonus },
+    { icon: '☕', name: 'คาเฟอีน', value: caffeineBonus },
+    { icon: '✨', name: 'โชค', value: luckBonus }
+  ];
+
+  stats.forEach(stat => {
+    if (stat.value > 0) {
+      const statRow = document.createElement('div');
+      statRow.className = 'stat-row';
+      statRow.innerHTML = `
+        <span class="stat-icon">${stat.icon}</span>
+        <span class="stat-name">${stat.name}</span>
+        <span class="stat-value">+${stat.value}</span>
+      `;
+      statsListEl.appendChild(statRow);
+    }
+  });
+
+  // Show/hide skill section for weapons
+  const skillSection = document.getElementById('modalSkillSection');
+  if (equipmentType === 'อาวุธ' && specialAbility && specialAbilityDesc) {
+    document.getElementById('modalSkillName').textContent = specialAbility;
+    document.getElementById('modalSkillDesc').textContent = specialAbilityDesc;
+    skillSection.style.display = 'block';
+  } else {
+    skillSection.style.display = 'none';
+  }
+
+  // Change button based on slot type
+  const actionBtn = document.getElementById('modalActionBtn');
+  if (slotType === 'inventory') {
+    actionBtn.textContent = 'สวมใส่';
+    actionBtn.className = 'btn-equip';
+    actionBtn.onclick = equipItem;
+  } else {
+    actionBtn.textContent = 'ถอด';
+    actionBtn.className = 'btn-unequip';
+    actionBtn.onclick = unequipItem;
+  }
+
+  // Show modal
+  document.getElementById('equipmentModal').style.display = 'flex';
+}
+
+function closeEquipmentModal() {
+  document.getElementById('equipmentModal').style.display = 'none';
+  currentEquipmentData = null;
+}
+
+async function equipItem() {
+  if (!currentEquipmentData) return;
+
+  try {
+    const response = await fetch('/characters/equip_item', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': document.querySelector('[name="csrf-token"]').content
+      },
+      body: JSON.stringify({
+        character_equipment_id: currentEquipmentData.charEquipId,
+        equipment_type: currentEquipmentData.equipmentType
+      })
+    });
+
+    const data = await response.json();
+    if (data.success) {
+      closeEquipmentModal();
+      window.location.reload();
+    } else {
+      alert(data.error || 'เกิดข้อผิดพลาดในการสวมใส่');
+    }
+  } catch (error) {
+    console.error('Error equipping item:', error);
+    alert('เกิดข้อผิดพลาดในการสวมใส่');
+  }
+}
+
+async function unequipItem() {
+  if (!currentEquipmentData) return;
+
+  try {
+    const response = await fetch('/characters/unequip_item', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': document.querySelector('[name="csrf-token"]').content
+      },
+      body: JSON.stringify({
+        character_equipment_id: currentEquipmentData.charEquipId
+      })
+    });
+
+    const data = await response.json();
+    if (data.success) {
+      closeEquipmentModal();
+      window.location.reload();
+    } else {
+      alert(data.error || 'เกิดข้อผิดพลาดในการถอด');
+    }
+  } catch (error) {
+    console.error('Error unequipping item:', error);
+    alert('เกิดข้อผิดพลาดในการถอด');
+  }
+}
+
+async function deleteItem() {
+  if (!currentEquipmentData) return;
+
+  if (!confirm(`คุณต้องการทิ้ง "${currentEquipmentData.equipmentName}" หรือไม่?\n\nอุปกรณ์จะหายไปถาวร!`)) {
+    return;
+  }
+
+  try {
+    const response = await fetch('/characters/delete_item', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': document.querySelector('[name="csrf-token"]').content
+      },
+      body: JSON.stringify({
+        character_equipment_id: currentEquipmentData.charEquipId
+      })
+    });
+
+    const data = await response.json();
+    if (data.success) {
+      closeEquipmentModal();
+      window.location.reload();
+    } else {
+      alert(data.error || 'เกิดข้อผิดพลาดในการทิ้ง');
+    }
+  } catch (error) {
+    console.error('Error deleting item:', error);
+    alert('เกิดข้อผิดพลาดในการทิ้ง');
+  }
+}
+
+// Close modal on ESC key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeEquipmentModal();
+  }
+});
+</script>
+
+<style>
+.clickable {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.clickable:hover {
+  transform: scale(1.05);
+  filter: brightness(1.2);
+}
+
+.equipment-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  position: relative;
+  background: linear-gradient(145deg, #2a1810 0%, #1a0f0a 100%);
+  border: 3px solid var(--color-burnt-orange);
+  border-radius: 12px;
+  padding: 16px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(139, 69, 19, 0.3);
+  color: var(--color-off-white);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--color-burnt-orange);
+}
+
+.modal-header h3 {
+  margin: 0;
+  color: var(--color-subtle-yellow);
+  font-size: 16px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: var(--color-off-white);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.modal-close:hover {
+  color: var(--color-bright-red);
+  transform: rotate(90deg);
+}
+
+.modal-body {
+  margin-bottom: 12px;
+}
+
+.modal-layout {
+  display: flex;
+  gap: 12px;
+}
+
+.modal-left {
+  flex: 0 0 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-equipment-image-small {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto;
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid var(--color-burnt-orange);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.modal-equipment-image-small img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.modal-basic-info {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid var(--color-burnt-orange);
+}
+
+.modal-description,
+.modal-stats,
+.modal-skill {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--color-burnt-orange);
+}
+
+.modal-description h4,
+.modal-stats h4,
+.modal-skill h4 {
+  margin: 0 0 8px 0;
+  color: var(--color-subtle-yellow);
+  font-size: 12px;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(139, 69, 19, 0.3);
+  padding-bottom: 4px;
+}
+
+.modal-description p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #ddd;
+}
+
+.stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.stat-row .stat-icon {
+  font-size: 14px;
+  width: 16px;
+  text-align: center;
+}
+
+.stat-row .stat-name {
+  flex: 1;
+  font-size: 11px;
+  color: #ddd;
+}
+
+.stat-row .stat-value {
+  font-weight: bold;
+  color: #4a7c59;
+  font-size: 12px;
+}
+
+.skill-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.skill-name {
+  font-weight: bold;
+  color: var(--color-subtle-yellow);
+  font-size: 12px;
+  padding: 6px;
+  background: rgba(255, 215, 0, 0.1);
+  border-radius: 4px;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.skill-desc {
+  font-size: 11px;
+  line-height: 1.4;
+  color: #ddd;
+  padding: 6px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.modal-enhancement {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  background: rgba(255, 215, 0, 0.9);
+  color: #000;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(139, 69, 19, 0.3);
+  font-size: 11px;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  color: var(--color-subtle-yellow);
+  font-weight: bold;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-equip, .btn-unequip {
+  padding: 10px 20px;
+  border: 2px solid var(--color-burnt-orange);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.btn-equip {
+  background: linear-gradient(145deg, #4a7c59 0%, #2d5a3d 100%);
+  color: var(--color-off-white);
+}
+
+.btn-equip:hover {
+  background: linear-gradient(145deg, #5a9c69 0%, #3d6a4d 100%);
+  box-shadow: 0 0 15px rgba(74, 124, 89, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-unequip {
+  background: linear-gradient(145deg, #8b4513 0%, #654321 100%);
+  color: var(--color-off-white);
+}
+
+.btn-unequip:hover {
+  background: linear-gradient(145deg, #a0522d 0%, #754321 100%);
+  box-shadow: 0 0 15px rgba(139, 69, 19, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-delete {
+  background: linear-gradient(145deg, #8b0000 0%, #5a0000 100%);
+  color: var(--color-off-white);
+  padding: 10px 20px;
+  border: 2px solid var(--color-burnt-orange);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.btn-delete:hover {
+  background: linear-gradient(145deg, #b22222 0%, #8b0000 100%);
+  box-shadow: 0 0 15px rgba(178, 34, 34, 0.5);
+  transform: translateY(-2px);
+}
+
+.equipped-slot {
+  position: relative;
+  background: rgba(74, 124, 89, 0.2) !important;
+  border: 2px solid #4a7c59 !important;
+  overflow: hidden;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+.equipped-slot .equipped-image {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.equipped-slot .item-enhancement {
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  background: rgba(255, 215, 0, 0.9);
+  color: #000;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: bold;
+  font-size: 11px;
+  z-index: 1;
+}
+</style>

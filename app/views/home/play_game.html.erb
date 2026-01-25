@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Doom Guy Jump</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <link rel="stylesheet" href="/Doom-Guy-Jump---Escape-From-The-Hell-main/style.css">
+  </head>
+  <body>
+    <canvas id="gameCanvas"></canvas>
+    <div id="startScreen" class="overlay">
+      <img src="/Doom-Guy-Jump---Escape-From-The-Hell-main/doom_logo.gif" width="240" height="100" alt="Welcome" class="welcome-picture">
+      <div class="welcome-text">
+        <h1 style="color:#ff4444; text-shadow:2px 2px 8px #000; font-size:2em;">🌋 ยินดีต้อนรับสู่ขุมนรก! 🌋</h1>
+        <p style="font-size:1.2em; color:#ff4444; margin-top:12px;">
+          คุณคือความหวังสุดท้ายของ Doom Guy<br>
+          <b>ภารกิจของคุณ:</b> กระโดดข้ามอุปสรรค ฝ่าด่านสุดโหด<br>
+          <span style="color:#ffbb00;">กด <b>Space Bar</b> เพื่อกระโดด!</span>
+        </p>
+        <p style="font-size:1.1em; color:#fff; margin-top:8px;">
+          พร้อมจะท้าทายขุมนรกแล้วหรือยัง?<br>
+          <span style="color:#00ff99;">กด <b>Space Bar</b> เพื่อเริ่มเกม!</span>
+        </p>
+        <p style="font-size:1em; color:#ccc; margin-top:8px;">
+          เกมนี้สร้างโดย <a href="https://github.com/MrPatchara" target="_blank" style="color: chartreuse;">Patchara Al-umaree</a>
+        </p>
+        <img src="/Doom-Guy-Jump---Escape-From-The-Hell-main/doom-face.gif" width="200" height="200" alt="Doom Guy" class="doom-guy-picture" style="border:4px solid #ff4444; border-radius:16px; box-shadow:0 0 24px #ff4444; margin-top:12px;">
+      </div>
+    </div>
+    <div id="gameOverScreen" class="overlay">
+      <div style="text-align:center;">
+        <img src="/Doom-Guy-Jump---Escape-From-The-Hell-main/die.gif" width="220" height="220" alt="Game Over" class="game-over-picture" style="border:4px solid #222; border-radius:16px; box-shadow:0 0 32px #ff4444; margin-bottom:16px;">
+        <h1 style="color:#ff4444; font-size:2.2em; text-shadow:2px 2px 12px #000; margin-bottom:8px;">💀 GAME OVER 💀<br><span style="font-size:0.7em; color:#fff;">DOOM GUY DEAD!</span></h1>
+        <div style="background:#222; border-radius:12px; display:inline-block; padding:16px 32px; margin-bottom:12px; box-shadow:0 0 16px #ff4444;">
+          <h3 style="color:#ffbb00; margin:0;">คะแนนของคุณ</h3>
+          <p id="finalScore" style="font-size:1.6em; color:#00ff99; margin:8px 0 0 0;"></p>
+        </div>
+        <p style="color:#fff; font-size:1.1em; margin-top:18px;">กด <span style="color:#ff4444; font-weight:bold;">ESC</span> เพื่อเริ่มใหม่อีกครั้ง</p>
+      </div>
+    </div>
+    <script src="/Doom-Guy-Jump---Escape-From-The-Hell-main/crypto-js.min.js"></script>
+    <script src="/Doom-Guy-Jump---Escape-From-The-Hell-main/script.js"></script>
+    <script src="/Doom-Guy-Jump---Escape-From-The-Hell-main/score_submit.js"></script>
+  </body>
+</html>

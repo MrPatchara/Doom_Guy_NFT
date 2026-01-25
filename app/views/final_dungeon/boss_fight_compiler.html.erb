@@ -1,0 +1,42 @@
+<%= stylesheet_link_tag 'boss_fight', media: 'all' %>
+<div class="main-layout">
+  <%= render 'shared/navbar' %>
+  <div class="hub-container">
+    <div class="hub-bg" style="background-image: url('<%= asset_path('background/boss_fight.png') %>'); min-height: 480px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 0; position: relative; background-size: cover; background-position: center; overflow: hidden;">
+      <div class="boss-fight-boss-name" style="color:#ff1a1a; border-color:#b10000; box-shadow:0 0 24px #b10000;">ศาสตราจารย์คอมไพลเลอร์<br><span class="boss-fight-boss-subname" style="color:#fff;">Fatal Error Mode</span></div>
+      <img src="<%= asset_path('boss/Professor_Compiler_Fatal_Error_Mode.png') %>" alt="Professor Compiler" class="boss-fight-boss-img" style="filter:brightness(0.8) drop-shadow(0 0 32px #ff1a1a) drop-shadow(0 0 12px #b10000);" />
+      <div id="boss-fight-content" style="width: 100%; max-width: 900px; min-height: 400px; display: flex; align-items: flex-start; justify-content: center; position: relative;">
+        <div id="auto-fight-log" class="boss-fight-status-center">
+          <span id="fight-status">กำลังเริ่มการต่อสู้กับศาสตราจารย์คอมไพลเลอร์...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+// ระบบสู้บอสอัตโนมัติ (compiler)
+document.addEventListener('DOMContentLoaded', function() {
+  const status = document.getElementById('fight-status');
+  let step = 0;
+  const fightSteps = [
+    'คุณตั้งท่าพร้อมสู้... 🥊',
+    'ศาสตราจารย์คอมไพลเลอร์ร่ายเวทคอมไพล์!',
+    'คุณหลบการโจมตีได้อย่างหวุดหวิด!',
+    'คุณโจมตีสวนกลับ! 💥',
+    'บอสใช้โค้ดลับ! (Segmentation Fault)',
+    'คุณใช้พลังสมองต้านทาน... 🧠',
+    'การต่อสู้ดำเนินไปอย่างดุเดือด...',
+    'คุณได้รับชัยชนะ! 🎉',
+  ];
+  function nextStep() {
+    if (step < fightSteps.length) {
+      status.textContent = fightSteps[step];
+      step++;
+      setTimeout(nextStep, 1200 + Math.random()*600);
+    } else {
+      status.textContent = 'ศึกจบลงแล้ว! คุณชนะศาสตราจารย์คอมไพลเลอร์!';
+    }
+  }
+  setTimeout(nextStep, 1200);
+});
+</script>

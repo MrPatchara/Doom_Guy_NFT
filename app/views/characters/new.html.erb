@@ -1,0 +1,54 @@
+<div class="main-layout">
+  <%= render 'shared/navbar' %>
+
+  <div class="character-creation-container">
+    <div class="character-creation-bg" style="background-image: url('<%= asset_path('background/Character Creation Background.png') %>');">
+      <div class="character-creation-overlay">
+        <div class="character-creation-content">
+          <h1 class="creation-title">CREATE YOUR CHARACTER</h1>
+          
+          <form id="characterForm" class="character-form" action="<%= characters_path %>" method="post">
+            <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+
+            <!-- Character Name Input -->
+            <div class="form-section">
+              <label for="character_name" class="form-label">CHARACTER NAME</label>
+              <input 
+                type="text" 
+                id="character_name" 
+                name="character[character_name]" 
+                class="name-input" 
+                placeholder="Enter name (max 20 characters)"
+                maxlength="20"
+                required
+              >
+              <div class="char-counter">
+                <span id="charCount">0</span>/20
+              </div>
+            </div>
+
+            <!-- Preview -->
+            <div class="form-section preview-section">
+              <!-- Preview removed -->
+            </div>
+
+            <!-- Buttons -->
+            <div class="form-actions">
+              <a href="<%= root_path %>" class="btn-cancel btn-secondary">CANCEL</a>
+              <button type="submit" class="btn-create btn-primary" id="createBtn" disabled>CREATE CHARACTER</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Character name counter and enable button
+    document.getElementById('character_name').addEventListener('input', function(e) {
+      document.getElementById('charCount').textContent = e.target.value.length;
+      const name = e.target.value.trim();
+      document.getElementById('createBtn').disabled = !(name.length > 0);
+    });
+  </script>
+</div>

@@ -1,0 +1,150 @@
+  <div class="about-page" style="max-width: 900px; margin: 40px auto; background: #18181b; border-radius: 18px; box-shadow: 0 0 32px #2d0909, 0 0 8px #000 inset; padding: 32px 28px 24px 28px; font-size: 1.1em; color: #f3e9d2; border: 2px solid #3a1a1a; font-family: 'Sarabun', 'Noto Sans Thai', 'Segoe UI', 'Arial', 'sans-serif'; position: relative;">
+    <!-- Back to Home Button (inside main box) -->
+    <a href="/" style="
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5em;
+      background: #232326;
+      color: #ffe066;
+      border: 2px solid #ff3c28;
+      border-radius: 8px;
+      padding: 0.38em 1em 0.38em 1em;
+      font-size: 1.05em;
+      font-weight: bold;
+      text-decoration: none;
+      box-shadow: 0 0 8px #a00 inset;
+      transition: background 0.2s, color 0.2s, border 0.2s;
+    "
+      onmouseover="this.style.background='#ff3c28';this.style.color='#fff';this.style.borderColor='#ffe066'"
+      onmouseout="this.style.background='#232326';this.style.color='#ffe066';this.style.borderColor='#ff3c28'"
+    >
+      &#8592; กลับหน้าหลัก
+    </a>
+<!-- about-page container opened above -->
+  <h1 style="text-align:center; font-size:2.2em; margin-bottom: 0.2em; color: #ff3c28; text-shadow: 0 0 12px #a00, 0 0 2px #fff; letter-spacing: 2px; font-family: 'Sarabun', 'Noto Sans Thai', 'Segoe UI', 'Arial', 'sans-serif';">เกี่ยวกับโปรเจค Doom Guy NFT</h1>
+  <hr style="margin-bottom: 1.5em; border: none; border-top: 2px solid #ff3c28; box-shadow: 0 0 8px #a00;">
+  <div style="text-align:center; margin-bottom: 1.5em;">
+    <img src="/Doom-Guy-Jump---Escape-From-The-Hell-main/doom_logo.gif" alt="Doom Guy NFT Logo" width="240"
+      style="
+        border-radius: 24px;
+        box-shadow:
+          0 0 48px 12px #6b0000,
+          0 0 24px 8px #a00,
+          0 0 16px 4px #fff,
+          0 0 8px #000 inset;
+        margin-bottom: 0.7em;
+        animation: logo-glow 0.7s infinite alternate;
+        height: auto;
+      "
+    />
+    <style>
+      @keyframes logo-glow {
+        0% {
+          filter: drop-shadow(0 0 0px #6b0000) drop-shadow(0 0 0px #a00);
+        }
+        100% {
+          filter: drop-shadow(0 0 32px #6b0000) drop-shadow(0 0 16px #a00);
+        }
+      }
+    </style>
+  </div>
+  <div style="margin-bottom: 1.5em; background: #232326; border-radius: 10px; box-shadow: 0 0 8px #a00 inset; padding: 1.2em 1.5em; border-left: 5px solid #ff3c28; display: flex; align-items: flex-start; gap: 28px; flex-wrap: wrap;">
+    <div style="flex:1 1 220px; min-width:200px;">
+      <b style="color:#ff3c28;">Doom Guy NFT</b>
+      <span style="color:#f3e9d2;">เป็นโปรเจคตัวอย่างสำหรับการศึกษา Ruby on Rails และเทคโนโลยีบล็อกเชน ประกอบด้วยเกมกระโดดบนเว็บไซต์ ระบบขุดเหรียญ (Mining) และระบบถอนเหรียญ DOOM Token ออกสู่กระเป๋าเงินดิจิทัลจริง ผู้ใช้จะได้เรียนรู้การเชื่อมต่อและการทำงานกับบล็อกเชนในรูปแบบที่เข้าใจง่ายและโปร่งใส</span>
+      <div style="margin-top:1.2em; display: flex; align-items: center; gap: 18px; background: #18181b; border-radius: 8px; padding: 0.7em 1.2em; box-shadow: 0 0 8px #a00 inset; border-left: 4px solid #ffe066;">
+        <img src="<%= asset_path('background/coin.png') %>" alt="DOOM Coin" width="56" style="box-shadow: 0 0 10px #ff3c28, 0 0 4px #000 inset; border-radius: 50%; background: #222;"/>
+        <div style="font-size:0.98em;">
+          <b style="color:#ffe066;">DOOM Token</b> <span style="color:#f3e9d2;">คือเหรียญดิจิทัลมาตรฐาน ERC-20 บน Ethereum ใช้เป็นรางวัลจากการขุดและสามารถถอนออกไปยังกระเป๋าเงินดิจิทัลของผู้เล่นได้จริง</span><br>
+          <span style="font-size:0.97em;">
+            <b>Contract:</b> <span style="font-family:monospace; color:#fff;">0x7b81bff652e5a1a6d196cb721de7e7044a559521</span><br>
+            <b>ตรวจสอบ:</b> <a href="https://sepolia.etherscan.io/token/0x7b81bff652e5a1a6d196cb721de7e7044a559521" target="_blank" style="color:#ff3c28; text-decoration:underline;">Etherscan</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <h2 style="color:#ff3c28; text-shadow: 0 0 6px #a00; margin-top:1.5em;">⛏️ ระบบขุดเหรียญ (Mining System)</h2>
+  <div style="background: #232326; border-radius: 10px; box-shadow: 0 0 8px #a00 inset; padding: 1.2em 1.5em; border-left: 5px solid #ff3c28; color: #f3e9d2; margin-bottom: 1.5em;">
+    <p style="margin-bottom:1em;">
+      ระบบขุดเหรียญของโปรเจคนี้ใช้กลไก <b>Proof-of-Work (PoW)</b> ที่ทำงานจริงในเบราว์เซอร์ของผู้เล่น โดยผู้เล่นแต่ละคนจะต้องแข่งขันกันแก้โจทย์คณิตศาสตร์ (hash puzzle) ที่ระบบสร้างขึ้น โจทย์จะเป็นการหาค่า <b>nonce</b> ที่เมื่อรวมกับข้อมูลที่กำหนดแล้วนำไป hash (SHA-256) จะได้ผลลัพธ์ที่ตรงตามเงื่อนไข (เช่น hash ต้องขึ้นต้นด้วย 0 หลายหลัก) ใครแก้ได้ก่อนจะได้รับรางวัลเป็น <b>DOOM Token</b> ทันที
+    </p>
+    <ul style="margin-bottom:0;">
+      <li><b>Proof-of-Work (PoW) Mini-Game:</b> โจทย์ขุดถูกสร้างและตรวจสอบโดย backend แต่การประมวลผล (hashing) ทำในเบราว์เซอร์ของผู้เล่น 100% ไม่มีการสุ่มผลลัพธ์หรือจำลอง ทุกคนต้องใช้พลังประมวลผลของเครื่องตนเองจริง</li>
+      <li><b>Mining Worker:</b> ใช้ <b>JavaScript worker</b> (<span style="font-family:monospace">public/mining-worker.js</span>) เพื่อประมวลผลการขุดแบบ background ในเบราว์เซอร์ ทำให้ขุดได้ต่อเนื่องโดยไม่กระทบการใช้งานหน้าเว็บหลัก</li>
+      <li><b>Token Rewards:</b> เมื่อขุดสำเร็จ (เจอ nonce ที่ถูกต้อง) ระบบ backend จะตรวจสอบความถูกต้องและโอน <b>DOOM Token (ERC-20)</b> เข้าบัญชีในเกมของผู้เล่นทันที โดยใช้ smart contract จริงบน Ethereum</li>
+      <li><b>Difficulty Adjustment:</b> ความยากของโจทย์ (target hash) จะปรับอัตโนมัติตามจำนวนผู้เล่นและความเร็วในการขุด เพื่อให้การขุดมีความท้าทายและรางวัลกระจายอย่างเหมาะสม</li>
+      <li><b>ความโปร่งใส:</b> ทุกบล็อกที่ขุดสำเร็จและธุรกรรมที่เกี่ยวข้อง (เช่น การโอนรางวัล) จะถูกบันทึกและตรวจสอบได้ผ่าน smart contract บนบล็อกเชน ผู้เล่นสามารถตรวจสอบธุรกรรมย้อนหลังได้ผ่าน <a href="https://etherscan.io/address/0x7b81bff652e5a1a6d196cb721de7e7044a559521" target="_blank" style="color:#ffe066; text-decoration:underline;">Etherscan</a></li>
+    </ul>
+    <p style="margin-top:1em; color:#ffe066;">
+      <b>สรุป:</b> ระบบขุดของโปรเจคนี้เป็น PoW ที่รันจริงในเบราว์เซอร์ ไม่ใช่การจำลองหรือสุ่มผลลัพธ์ ผู้เล่นต้องใช้พลังประมวลผลของเครื่องตนเองในการแข่งขันขุดเหรียญ และทุกขั้นตอนสามารถตรวจสอบได้บนบล็อกเชนจริง
+    </p>
+  </div>
+
+  <h2 style="color:#ff3c28; text-shadow: 0 0 6px #a00; margin-top:1.5em;">💸 ระบบถอนเหรียญ (Withdrawal System)</h2>
+  <div style="background: #232326; border-radius: 10px; box-shadow: 0 0 8px #a00 inset; padding: 1.2em 1.5em; border-left: 5px solid #ff3c28; color: #f3e9d2; margin-bottom: 1.5em;">
+    <p style="margin-bottom:1em;">
+      ระบบถอนเหรียญของโปรเจคนี้ออกแบบให้ผู้เล่นสามารถถอน <b>DOOM Token</b> จากบัญชีในเกมไปยังกระเป๋า Ethereum ของตนเองได้จริง โดยมีขั้นตอนและมาตรการความปลอดภัยดังนี้:
+    </p>
+    <ul style="margin-bottom:0;">
+      <li><b>On-Chain Withdrawals:</b> เมื่อผู้เล่นร้องขอถอน ระบบจะบันทึกคำขอไว้ในฐานข้อมูลและรอการดำเนินการถอนจริงบนบล็อกเชน (Ethereum mainnet)</li>
+      <li><b>Withdrawal Queue & Batch:</b> เพื่อประหยัดค่าธรรมเนียม (gas fee) ระบบจะรวมคำขอถอนหลายรายการเป็นธุรกรรมเดียว (batch) และดำเนินการเป็นรอบ ๆ โดยใช้ worker job (Sidekiq/ActiveJob) ใน backend</li>
+      <li><b>Digital Signature Verification:</b> ทุกคำขอถอนจะต้องผ่านการสร้างและตรวจสอบลายเซ็นดิจิทัล (ผ่าน <span style="font-family:monospace">signer.js</span>) เพื่อยืนยันว่าคำขอถูกต้องและมาจากระบบจริง ไม่ใช่การปลอมแปลง</li>
+      <li><b>Transparency & Auditability:</b> ทุกรายการถอนที่สำเร็จจะถูกบันทึกบนบล็อกเชน สามารถตรวจสอบย้อนหลังได้ผ่าน <a href="https://etherscan.io/address/0x7b81bff652e5a1a6d196cb721de7e7044a559521" target="_blank" style="color:#ffe066; text-decoration:underline;">Etherscan</a> และมี log ในระบบ backend สำหรับ audit</li>
+      <li><b>Security Practices:</b> mnemonic phrase ที่ใช้สร้างลายเซ็นจะไม่ถูกเก็บถาวรในเซิร์ฟเวอร์ ลายเซ็นจะถูกสร้างแบบชั่วคราวเฉพาะกับธุรกรรมที่ร้องขอเท่านั้น</li>
+    </ul>
+    <p style="margin-top:1em; color:#ffe066;">
+      <b>หมายเหตุ:</b> การถอนจะดำเนินการเป็นรอบ ๆ (batch) ไม่ใช่แบบ real-time ทันที เพื่อประหยัดค่า gas และเพิ่มความปลอดภัย
+    </p>
+  </div>
+
+  <h2 style="color:#ff3c28; text-shadow: 0 0 6px #a00; margin-top:1.5em;">✍️ ระบบ Signer (Signer System)</h2>
+  <div style="background: #232326; border-radius: 10px; box-shadow: 0 0 8px #a00 inset; padding: 1.2em 1.5em; border-left: 5px solid #ff3c28; color: #f3e9d2; margin-bottom: 1.5em;">
+    <ul style="margin-bottom:0;">
+      <li><b>วัตถุประสงค์:</b> รับรองว่าทุกธุรกรรมถอนเหรียญหรือธุรกรรมสำคัญอื่น ๆ มาจากผู้เล่นตัวจริง ไม่ใช่ผู้ไม่หวังดี</li>
+      <li><b>signer.js:</b> สคริปต์ Node.js ที่ใช้สร้างลายเซ็นดิจิทัล (cryptographic signature) สำหรับแต่ละคำขอถอน โดยใช้ mnemonic phrase ของระบบ (ไม่ใช่ของผู้เล่น)</li>
+      <li><b>Mnemonic-Based:</b> ใช้ mnemonic phrase ในการสร้าง private key แบบ deterministic ทำให้สามารถสร้างลายเซ็นที่ตรวจสอบย้อนกลับได้</li>
+      <li><b>Verification:</b> ฝั่ง backend จะตรวจสอบลายเซ็นทุกครั้งก่อนอนุมัติธุรกรรมถอนเหรียญ หากลายเซ็นไม่ถูกต้องจะไม่ดำเนินการถอน</li>
+      <li><b>ตัวอย่างการใช้งาน:</b>
+        <pre style="background:#18181b; color:#ffe066; border-radius:6px; padding:0.7em 1em; margin:0.5em 0 0 0; font-size:1em;">node signer.js &lt;address&gt; &lt;amount&gt; &lt;nonce&gt; &lt;contract_address&gt; &lt;mnemonic_words&gt;</pre>
+      </li>
+      <li><b>Security Practices:</b> mnemonic phrase จะไม่ถูกเก็บไว้ถาวรบนเซิร์ฟเวอร์ ลายเซ็นจะถูกสร้างแบบชั่วคราวและใช้เฉพาะกับธุรกรรมที่ร้องขอเท่านั้น</li>
+      <li><b>Audit & Transparency:</b> โค้ด signer.js และกระบวนการตรวจสอบเปิดเผยต่อสาธารณะ สามารถตรวจสอบความถูกต้องได้</li>
+    </ul>
+  </div>
+  <h2 style="color:#ff3c28; text-shadow: 0 0 6px #a00; margin-top:1.5em;">เทคโนโลยีที่ใช้</h2>
+  <div style="background: #232326; border-radius: 10px; box-shadow: 0 0 8px #a00 inset; padding: 1.2em 1.5em; border-left: 5px solid #ff3c28; color: #f3e9d2;">
+    <ul style="margin-bottom:0;">
+      <li><b style="color:#ffe066;">Backend:</b> ใช้ <b>Ruby on Rails</b> เป็นเฟรมเวิร์คหลักสำหรับพัฒนาเว็บแอปพลิเคชัน จัดการ routing, MVC, และ REST API ทั้งหมด <br>
+        - <b>ActiveRecord</b> ใช้สำหรับ ORM เชื่อมต่อและจัดการข้อมูลในฐานข้อมูล <br>
+        - <b>Sidekiq/ActiveJob</b> ใช้สำหรับประมวลผลงานเบื้องหลัง เช่น คิวถอนเหรียญและการแจ้งเตือน <br>
+        - <b>SQLite3</b> ใช้เป็นฐานข้อมูลหลักในโหมด development, <b>PostgreSQL</b> รองรับ production <br>
+        - <b>Redis</b> ใช้สำหรับ queue และ caching ช่วยให้ระบบตอบสนองเร็วขึ้นและรองรับงาน background
+      </li>
+      <li><b style="color:#ffe066;">Frontend:</b> <b>HTML5</b>, <b>CSS3</b> และ <b>JavaScript (ES6+)</b> ใช้สร้าง UI/UX ที่ตอบสนองเร็วและสวยงาม <br>
+        - <b>Webpacker</b> ใช้สำหรับ bundle และจัดการ asset (JS/CSS) <br>
+        - <b>StimulusJS</b> ใช้เพิ่ม interactive behavior ให้กับหน้าเว็บ เช่น ปุ่ม, modal, การแจ้งเตือน <br>
+        - <b>SASS</b> ใช้เขียน CSS ที่ maintain ง่ายและปรับแต่งธีมได้สะดวก <br>
+        - <b>Web Worker</b> (mining-worker.js) ใช้สำหรับประมวลผลการขุดเหรียญในเบราว์เซอร์โดยไม่กระทบ UI หลัก
+      </li>
+      <li><b style="color:#ffe066;">Blockchain:</b> <b>Ethereum</b> ใช้เป็นบล็อกเชนหลัก <br>
+        - <b>ERC-20</b> สร้างเหรียญ <b>DOOM Token</b> ตามมาตรฐานนี้ <br>
+        - <b>Web3.js</b> ใช้เชื่อมต่อและโต้ตอบกับ smart contract จากฝั่ง frontend <br>
+        - <b>signer.js</b> (Node.js script) ใช้สร้างลายเซ็นดิจิทัลสำหรับธุรกรรมถอนเหรียญ <br>
+        - <b>Etherscan</b> ใช้สำหรับตรวจสอบธุรกรรมและความโปร่งใสของ smart contract <br>
+        - <b>Mnemonic phrase</b> ใช้สร้าง private key สำหรับระบบ signer (ไม่ใช่ของผู้เล่น)
+      </li>
+    </ul>
+  </div>
+
+  <h2 style="color:#ff3c28; text-shadow: 0 0 6px #a00; margin-top:1.5em;">เครดิตผู้จัดทำ</h2>
+  <div style="background: #232326; border-radius: 10px; box-shadow: 0 0 8px #a00 inset; padding: 1.2em 1.5em; border-left: 5px solid #ff3c28; color: #ffe066; margin-bottom: 0.5em;">
+    <b>นาย พัชระ อัลอุมารี</b><br>
+    <span style="color:#f3e9d2;">นักศึกษา คณะวิศวกรรมศาสตร์ สาขาคอมพิวเตอร์ มหาวิทยาลัยรามคําแหง รหัส: 6651630177</span><br>
+    <span style="color:#f3e9d2;">GitHub:</span> <a href="https://github.com/MrPatchara" target="_blank" style="color:#ff3c28; text-decoration:underline;">MrPatchara</a>
+  </div>
+</div>

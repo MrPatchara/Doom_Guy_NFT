@@ -1,0 +1,106 @@
+<%# app/views/mid_dungeon/select_boss.html.erb %>
+<div class="main-layout">
+    <style>
+      .boss-img-animate {
+        animation: boss-float 2.2s ease-in-out infinite alternate;
+        transition: transform 0.2s;
+      }
+      @keyframes boss-float {
+        0% { transform: translateY(0) scale(1.01); }
+        50% { transform: translateY(-12px) scale(1.04); }
+        100% { transform: translateY(0) scale(1.01); }
+      }
+      .boss-title {
+        font-size: 1.55em !important;
+        font-weight: bold;
+        letter-spacing: 1.5px;
+        border-radius: 8px;
+        padding: 2px 18px 2px 18px;
+        display: inline-block;
+        line-height: 1.25;
+        margin-bottom: 6px;
+        position: relative;
+        z-index: 2;
+      }
+      .boss-title.glow-orange {
+        text-shadow:
+          0 0 16px #ff8800,
+          0 0 8px #ff8800,
+          2px 2px 10px #000,
+          -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+      }
+      .boss-title.glow-blue {
+        text-shadow:
+          0 0 16px #1a3cff,
+          0 0 8px #1a3cff,
+          2px 2px 10px #000,
+          -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+      }
+      .boss-title.glow-red {
+        text-shadow:
+          0 0 16px #b10000,
+          0 0 8px #b10000,
+          2px 2px 10px #000,
+          -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+      }
+      .boss-title.glow-green {
+        text-shadow:
+          0 0 16px #00b36b,
+          0 0 8px #00b36b,
+          2px 2px 10px #000,
+          -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+      }
+    </style>
+  <%= render 'shared/navbar' %>
+  <div class="hub-container">
+    <div class="hub-bg" style="background-image: url('<%= asset_path('background/mid_bg.png') %>'); background-position: center 80%;">
+      <div class="hub-overlay">
+        <div class="hub-content">
+          <div style="position: absolute; top: 24px; left: 24px; z-index: 10;">
+            <%= link_to '←', hub_path, class: 'btn btn-secondary', style: 'font-size: 1.2em; font-weight: 700; padding: 2px 18px 2px 14px; border-radius: 7px; box-shadow: 0 0 4px #222; line-height: 1.1; min-width: 36px; min-height: 32px; display: inline-flex; align-items: center; justify-content: center;' %>
+          </div>
+          <h1 class="hub-title">เลือกดันเจี้ยนมิดเทอม</h1>
+          <p class="hub-subtitle">กรุณาเลือกศาสตราจารย์ที่ต้องการต่อสู้</p>
+          <div class="dungeon-list" style="display: flex; gap: 2px; justify-content: center; margin-top: 32px; flex-wrap: nowrap;">
+            <div class="dungeon-option" style="text-align: center; min-width: 220px; max-width: 240px; position: relative;">
+              <h2 class="boss-title glow-orange" style="color: #ff8800;">
+                ศาสตราจารย์<br>ปัญญาประดิษฐ์
+              </h2>
+                <div style="position: relative; margin-bottom: 8px; width: 210px; height: 210px; display: flex; align-items: flex-end; justify-content: center; margin-left: auto; margin-right: auto; background: rgba(44,22,0,0.10); border-radius: 16px;">
+                  <img src="<%= asset_path('boss/Professor_AI.png') %>" alt="Professor AI" class="boss-img-animate" style="max-width: 180px; max-height: 180px; border: 4px solid #ff8800; border-radius: 14px; box-shadow: 0 0 18px #ff8800, 0 0 8px #000; filter: brightness(0.95) contrast(1.15);">
+              </div>
+              <%= link_to 'เข้าสอบ', '#', class: 'btn', style: 'margin-top: 10px; box-shadow: 0 0 8px #ff8800; font-weight: bold; background: #ff8800; border-color: #ff8800; color: #fff;' %>
+            </div>
+            <div class="dungeon-option" style="text-align: center; min-width: 220px; max-width: 240px; position: relative;">
+              <h2 class="boss-title glow-blue" style="color: #1a3cff;">
+                ศาสตราจารย์<br>แห่งแคลคูลัส
+              </h2>
+                <div style="position: relative; margin-bottom: 8px; width: 210px; height: 210px; display: flex; align-items: flex-end; justify-content: center; margin-left: auto; margin-right: auto; background: rgba(0,0,44,0.10); border-radius: 16px;">
+                  <img src="<%= asset_path('boss/Professor_Calculus.png') %>" alt="Professor Calculus" class="boss-img-animate" style="max-width: 180px; max-height: 180px; border: 4px solid #1a3cff; border-radius: 14px; box-shadow: 0 0 18px #1a3cff, 0 0 8px #000; filter: brightness(0.92) contrast(1.15);">
+              </div>
+              <%= link_to 'เข้าสอบ', '#', class: 'btn btn-primary', style: 'margin-top: 10px; box-shadow: 0 0 8px #1a3cff; font-weight: bold; background: #1a3cff; border-color: #1a3cff;' %>
+            </div>
+            <div class="dungeon-option" style="text-align: center; min-width: 220px; max-width: 240px; position: relative;">
+              <h2 class="boss-title glow-red" style="color: #b10000;">
+                ศาสตราจารย์<br>คอมไพลเลอร์
+              </h2>
+                <div style="position: relative; margin-bottom: 8px; width: 210px; height: 210px; display: flex; align-items: flex-end; justify-content: center; margin-left: auto; margin-right: auto; background: rgba(44,0,0,0.10); border-radius: 16px;">
+                  <img src="<%= asset_path('boss/Professor_Compiler.png') %>" alt="Professor Compiler" class="boss-img-animate" style="max-width: 180px; max-height: 180px; border: 4px solid #b10000; border-radius: 14px; box-shadow: 0 0 18px #b10000, 0 0 8px #000; filter: brightness(0.9) contrast(1.18);">
+              </div>
+              <%= link_to 'เข้าสอบ', '#', class: 'btn btn-danger', style: 'margin-top: 10px; box-shadow: 0 0 8px #b10000; font-weight: bold; background: #b10000; border-color: #b10000;' %>
+            </div>
+            <div class="dungeon-option" style="text-align: center; min-width: 220px; max-width: 240px; position: relative;">
+              <h2 class="boss-title glow-green" style="color: #00b36b;">
+                ศาสตราจารย์<br>เครือข่าย
+              </h2>
+                <div style="position: relative; margin-bottom: 8px; width: 210px; height: 210px; display: flex; align-items: flex-end; justify-content: center; margin-left: auto; margin-right: auto; background: rgba(0,44,0,0.10); border-radius: 16px;">
+                  <img src="<%= asset_path('boss/Professor_network.png') %>" alt="Professor Network" class="boss-img-animate" style="max-width: 180px; max-height: 180px; border: 4px solid #00b36b; border-radius: 14px; box-shadow: 0 0 18px #00b36b, 0 0 8px #000; filter: brightness(0.93) contrast(1.13);">
+              </div>
+              <%= link_to 'เข้าสอบ', '#', class: 'btn btn-success', style: 'margin-top: 10px; box-shadow: 0 0 8px #00b36b; font-weight: bold; background: #00b36b; border-color: #00b36b;' %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,48 @@
+<%# app/views/final_dungeon/boss_fight_cal.html.erb %>
+<%= stylesheet_link_tag 'boss_fight', media: 'all' %>
+<div class="main-layout">
+  <%= render 'shared/navbar' %>
+  <div class="hub-container">
+    <div class="hub-bg" style="background-image: url('<%= asset_path('background/boss_fight.png') %>'); min-height: 480px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 0; position: relative; background-size: cover; background-position: center; border-radius: 24px; overflow: hidden;">
+      <!-- Boss name (left) -->
+      <div class="boss-fight-boss-name">ศาสตราจารย์แคล<br><span class="boss-fight-boss-subname">Awakened Infinity</span></div>
+      <!-- Boss image (bottom right, animated) -->
+      <img src="<%= asset_path('boss/Professor_Calculus___Awakened_Infinity.png') %>" alt="Professor Calculus" class="boss-fight-boss-img" />
+      <!-- <h1 class="hub-title" style="color: #1a3cff; text-shadow: 0 0 16px #1a3cff, 2px 2px 8px #000; margin-left: 220px; text-align: left;">ศึกตัดสินกับบอส</h1> -->
+      <div id="boss-fight-content" style="width: 100%; max-width: 900px; min-height: 400px; display: flex; align-items: flex-start; justify-content: center; position: relative;">
+        <!-- ระบบสู้บอสอัตโนมัติจะรันที่นี่ (placeholder) -->
+        <div id="auto-fight-log" class="boss-fight-status-center">
+          <span id="fight-status">กำลังเริ่มการต่อสู้กับศาสตราจารย์แคล...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+// ระบบสู้บอสอัตโนมัติ (placeholder animation)
+document.addEventListener('DOMContentLoaded', function() {
+  const log = document.getElementById('auto-fight-log');
+  const status = document.getElementById('fight-status');
+  let step = 0;
+  const fightSteps = [
+    'คุณตั้งท่าพร้อมสู้... 🥊',
+    'ศาสตราจารย์แคลร่ายเวทคณิตศาสตร์! ∫∑∏',
+    'คุณหลบการโจมตีได้อย่างหวุดหวิด!',
+    'คุณโจมตีสวนกลับ! 💥',
+    'บอสใช้สูตรลับ! (∂/∂x)',
+    'คุณใช้พลังสมองต้านทาน... 🧠',
+    'การต่อสู้ดำเนินไปอย่างดุเดือด...',
+    'คุณได้รับชัยชนะ! 🎉',
+  ];
+  function nextStep() {
+    if (step < fightSteps.length) {
+      status.textContent = fightSteps[step];
+      step++;
+      setTimeout(nextStep, 1200 + Math.random()*600);
+    } else {
+      status.textContent = 'ศึกจบลงแล้ว! คุณชนะศาสตราจารย์แคล!';
+    }
+  }
+  setTimeout(nextStep, 1200);
+});
+</script>

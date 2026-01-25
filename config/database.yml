@@ -77,9 +77,7 @@ test:
 # URL environment variable explicitly:
 #
 
-cable:
-  <<: *default
-  url: <%= ENV['DATABASE_URL'] %>
+  # ...existing code...
 production:
   <<: *default
   database: <%= ENV['DATABASE_URL'] %>

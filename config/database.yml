@@ -77,6 +77,9 @@ test:
 # URL environment variable explicitly:
 #
 
+cable:
+  <<: *default
+  url: <%= ENV['DATABASE_URL'] %>
 production:
   <<: *default
   database: <%= ENV['DATABASE_URL'] %>
@@ -89,25 +92,3 @@ production:
   cache:
     <<: *default
     database: <%= ENV['DATABASE_URL'] %>
-
-cable:
-  <<: *default
-  url: <%= ENV['DATABASE_URL'] %>
-
-production:
-  <<: *default
-  url: <%= ENV['DATABASE_URL'] %>
-
-  <<: *default
-  <<: *default
-  url: <%= ENV['DATABASE_URL'] %>
-  url: <%= ENV['DATABASE_URL'] %>
-  cable:
-    <<: *default
-    url: <%= ENV['DATABASE_URL'] %>
-  queue:
-    <<: *default
-    url: <%= ENV['DATABASE_URL'] %>
-  cache:
-    <<: *default
-    url: <%= ENV['DATABASE_URL'] %>

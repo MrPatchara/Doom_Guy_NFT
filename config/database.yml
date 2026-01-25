@@ -79,7 +79,7 @@ test:
 
 production:
   <<: *default
-  url: <%= ENV['DATABASE_URL'] %>
+  database: <%= ENV['DATABASE_URL'] %>
   cable:
     <<: *default
     database: <%= ENV['DATABASE_URL'] %>

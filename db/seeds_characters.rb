@@ -15,7 +15,8 @@ fake_accounts = [
 ]
 
 fake_accounts.each do |acc|
-    Character.find_or_create_by!(wallet_address: acc[:wallet]) do |c|
-        c.character_name = acc[:name]
-        c.balance = acc[:balance]
-    end
+	Character.find_or_create_by!(wallet_address: acc[:wallet]) do |c|
+		c.character_name = acc[:name]
+		c.balance = acc[:balance]
+	end
+end

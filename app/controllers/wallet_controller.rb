@@ -39,7 +39,7 @@ class WalletController < ApplicationController
       # Process withdrawal
       character.balance -= amount
       character.save!
-      Transaction.create!(wallet_address: wallet_address, tx_type: "withdraw", amount: amount, to: wallet_address, timestamp: Time.now.to_i)
+      Transaction.create!(wallet_address: wallet_address, tx_type: "withdraw", amount: amount, to: wallet_address, timestamp: Time.now)
       render json: {
         success: true,
         new_balance: character.balance,
@@ -101,7 +101,7 @@ class WalletController < ApplicationController
     # ลดเหรียญในเกมหลัง sign สำเร็จ
     character.balance -= amount
     character.save!
-    Transaction.create!(wallet_address: wallet_address, tx_type: "withdraw", amount: amount, to: wallet_address, timestamp: Time.now.to_i)
+    Transaction.create!(wallet_address: wallet_address, tx_type: "withdraw", amount: amount, to: wallet_address, timestamp: Time.now)
 
     render json: {
       success: true,

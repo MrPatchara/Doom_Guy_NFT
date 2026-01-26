@@ -1,3 +1,7 @@
+cache:
+  production:
+    adapter: postgresql
+    url: <%= ENV["DATABASE_URL"] %>
 queue:
   production:
     adapter: postgresql

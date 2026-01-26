@@ -1,5 +1,5 @@
 # Delete all characters before seeding dev character
-Character.delete_all
+# Character.delete_all
 dev = Character.create!(
 	character_name: 'Patchara.DEV',
 	wallet_address: '0x7cf9fb9c82ed6d5abf0326b98332fa172242cfb9',

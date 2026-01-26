@@ -1,288 +1,184 @@
-# POW Mining - MetaMask Integration
 
-โปรเจค Rails สำหรับการทำ mining ด้วย Proof of Work และ MetaMask integration พร้อม Dashboard, Leaderboard และระบบ Wallet ที่สวยงาม
 
-## ✨ Features
-
-### 🏠 Home Page
-- Hero section พร้อม animation สวยงาม
-- แสดงสถิติรวมของระบบ
-- คำแนะนำการใช้งาน 4 ขั้นตอน
-- Responsive design
-
-### ⛏️ Mining Dashboard
-- Real-time mining statistics
-- POW Mining Simulator ใช้ Web Worker (ไม่ค้าง UI)
-- Progress bar แสดงความคืบหน้า
-- Mining log แบบ real-time
-- แสดง hashrate, difficulty, blocks mined
-- ตารางแสดงบล็อคที่ขุดได้ล่าสุด
-
-### 🏆 Leaderboard
-- Podium แสดงอันดับ Top 3
-- ตารางแสดงผู้ขุดทั้งหมด
-- ไฮไลท์อันดับของผู้ใช้
-- ค้นหา wallet address
-- Filter ตามช่วงเวลา
-- Auto-refresh
-
-### 👛 Wallet System
-- แสดงยอดเงิน DOE
-- ระบบถอนเงิน
-- ประวัติธุรกรรม
-- สถิติการขุดและการถอน
-- Quick actions (Send, Receive, Withdraw)
-
-### 🦊 MetaMask Integration
-- เชื่อมต่อ/ตัดการเชื่อมต่อ wallet
-- Auto-detect account changes
-- Session management
-- Secure transaction handling
-
-## 🎨 UI/UX Features
-
-- **Modern Design**: Gradient backgrounds, smooth animations
-- **Responsive**: ใช้งานได้ทั้ง desktop และ mobile
-- **Navigation Bar**: Sticky navbar พร้อม wallet status
-- **Real-time Updates**: อัพเดทข้อมูลแบบ real-time
-- **Web Worker**: ขุดใน background thread ไม่ค้าง UI
-
-## ความต้องการของระบบ
-
-* Ruby version: 3.x+
-* Rails version: 8.1.2
-* PostgreSQL 12+
-* Node.js (สำหรับ MetaMask)
-* MetaMask Browser Extension
-
-## การติดตั้ง
-
-### 1. ติดตั้ง dependencies
-
-```bash
-bundle install
-```
-
-### 2. ตั้งค่า Database
-
-Database ถูกตั้งค่าให้ใช้:
-- Username: `postgres`
-- Password: `anas5911`
-- Host: `localhost`
-- Port: `5432`
-
-สร้าง databases:
-
-```bash
-rails db:create
-rails db:migrate
-```
-
-### 3. รันเซิร์ฟเวอร์
-
-```bash
-rails server
-```
-
-เปิดเบราว์เซอร์ไปที่: **http://localhost:3000**
-
-## 🚀 การใช้งาน
-
-### 1. เชื่อมต่อ MetaMask
-- คลิก "เชื่อมต่อ MetaMask" ที่หน้า Home
-- อนุมัติการเชื่อมต่อใน MetaMask
-
-### 2. เริ่มขุด
-- ไปที่ Dashboard
-- คลิก "Start Mining"
-- ระบบจะขุด POW อัตโนมัติ
-
-### 3. ดูผลลัพธ์
-- ดูสถิติการขุดแบบ real-time
-- ตรวจสอบอันดับใน Leaderboard
-- เช็คยอดเงินใน Wallet
-
-### 4. ถอนเงิน
-- ไปที่ Wallet
-- คลิก "Withdraw"
-- ระบุจำนวนและยืนยัน
-
-## 📁 โครงสร้างไฟล์สำคัญ
-
-```
-app/
-  controllers/
-    home_controller.rb          # หน้า Home + MetaMask
-    dashboard_controller.rb     # Mining Dashboard
-    leaderboard_controller.rb   # Leaderboard
-    wallet_controller.rb        # Wallet System
-  views/
-    home/
-      index.html.erb           # หน้าแรกสวยงาม
-    dashboard/
-      index.html.erb           # Mining Dashboard
-    leaderboard/
-      index.html.erb           # Leaderboard
-    wallet/
-      index.html.erb           # Wallet Management
-    shared/
-      _navbar.html.erb         # Navigation Bar
-  assets/
-    javascripts/
-      mining.js                # Mining logic
-public/
-  mining-worker.js             # Web Worker สำหรับ POW
-config/
-  database.yml                 # PostgreSQL config
-  routes.rb                    # Routes configuration
-```
-
-## 🔧 API Endpoints
-
-### Home & MetaMask
-- `GET /` - หน้าแรก
-- `POST /connect_wallet` - เชื่อมต่อ wallet
-- `POST /disconnect_wallet` - ตัดการเชื่อมต่อ
-- `GET /wallet_status` - เช็คสถานะ
-
-### Dashboard
-- `GET /dashboard` - หน้า Dashboard
-- `GET /dashboard/mining_stats` - สถิติการขุด
-- `POST /dashboard/submit_block` - ส่งบล็อคที่ขุดได้
-
-### Leaderboard
-- `GET /leaderboard` - หน้า Leaderboard
-- `GET /leaderboard/top_miners` - Top miners API
-
-### Wallet
-- `GET /wallet` - หน้า Wallet
-- `GET /wallet/balance` - ยอดเงิน
-- `POST /wallet/withdraw` - ถอนเงิน
-- `GET /wallet/transactions` - ประวัติธุรกรรม
-
-## การรัน Tests
-
-### รัน tests ทั้งหมด
-
-```bash
-rails test
-```
-
-### รัน controller tests
-
-```bash
-rails test:controllers
-```
-
-### รัน system tests
-
-```bash
-rails test:system
-```
-
-### รัน test เฉพาะไฟล์
-
-```bash
-rails test test/controllers/home_controller_test.rb
-rails test test/controllers/dashboard_controller_test.rb
-```
-
-## 🎯 POW Mining Algorithm
-
-ระบบใช้ **POW แบบจริง (Real Proof of Work)** ด้วย:
-- **Algorithm**: SHA-256 (Web Crypto API)
-- **Hash Function**: `crypto.subtle.digest('SHA-256', data)`
-- **Difficulty**: Dynamic (3-5 leading zeros)
-  - Difficulty 3: ~2^12 attempts (~4,000 hashes)
-  - Difficulty 4: ~2^16 attempts (~65,000 hashes)
-  - Difficulty 5: ~2^20 attempts (~1,000,000 hashes)
-- **Reward**: เพิ่มตาม difficulty
-- **Non-blocking**: ใช้ Web Worker ไม่ค้าง UI
-- **Real Cryptography**: ใช้ SHA-256 จริงจาก browser crypto API
-
-### เทียบกับ Bitcoin:
-- Bitcoin: Difficulty ~2^72 (ยากมากๆ)
-- POW Mining: Difficulty ~2^12 to 2^20 (เหมาะกับ browser)
-- เวลาขุดโดยเฉลี่ย: 1-60 วินาที (ขึ้นกับ CPU)
-
-## 💰 Reward System
-
-```
-Base Reward = 10 DOE
-Difficulty Multiplier = 1.5^(difficulty - 1)
-Final Reward = Base Reward × Difficulty Multiplier
-```
-
-ตัวอย่าง (Real POW):
-- Difficulty 3: 10 × 1.5² = 22.5 DOE (~5 secs)
-- Difficulty 4: 10 × 1.5³ = 33.75 DOE (~15 secs)
-- Difficulty 5: 10 × 1.5⁴ = 50.63 DOE (~60 secs)
-
-**หมายเหตุ**: เวลาขุดขึ้นอยู่กับ CPU ของเครื่อง
-
-## 🎨 Styling
-
-- **CSS Framework**: Custom CSS with Flexbox/Grid
-- **Colors**: Purple gradient (#667eea to #764ba2)
-- **Animations**: Fade-in, bounce, pulse effects
-- **Icons**: Emoji-based icons
-- **Responsive**: Mobile-first design
-
-## 🔒 Security
-
-- CSRF Protection
-- Session-based authentication
-- Input validation
-- Secure MetaMask integration
-
-## 📱 Browser Support
-
-- Chrome/Edge (recommended)
-- Firefox
-- Safari
-- Opera
-
-**Note**: ต้องมี MetaMask extension ติดตั้ง
-
-## 🐛 Known Issues
-
-- VIPS warnings (ไม่กระทบการทำงาน)
-- Session data จะหายเมื่อรีสตาร์ทเซิร์ฟเวอร์
-
-## 🚧 Future Features
-
-- [ ] Real blockchain integration
-- [ ] Multi-user database
-- [ ] Transaction history export
-- [ ] Mining pools
-- [ ] NFT rewards
-- [ ] Achievement system
-
-## การ Deploy
-
-ดูรายละเอียดใน `config/deploy.yml` สำหรับการ deploy ด้วย Kamal
-
-## Code Quality
-
-```bash
-# Run RuboCop
-rubocop
-
-# Run Brakeman (security)
-brakeman
-
-# Run Bundle Audit
-bundle-audit check
-```
-
-## 📄 License
-
-MIT License
-
-## 👨‍💻 Author
-
-POW Mining Team
+<div align="center">
+  <img src="https://static.doomworld.com/monthly_2019_03/ZX_doom_timelapse-02.gif.7efa67b7f1e82c06fa24c019ef6f2cfa.gif" alt="Doom Guy NFT Logo" width="180"/>
+  
+  <h1>Doom Guy NFT: White Paper</h1>
+  <h3>เอกสารฉบับสมบูรณ์ (ภาษาไทย)</h3>
+  <p>GameFi | NFT | Blockchain | Play-to-Earn</p>
+</div>
 
 ---
 
-🎉 **Ready to mine!** เริ่มขุดเหรียญ DOE กันเลย!
+## สารบัญ
+1. [ภาพรวมโปรเจค](#ภาพรวมโปรเจค)
+2. [สแต็กเทคโนโลยี](#สแต็กเทคโนโลยี-technology-stack)
+3. [ระบบเกม](#ระบบเกม-game-system)
+4. [ระบบขุดเหรียญ](#ระบบขุดเหรียญ-mining-system)
+5. [ระบบเหรียญและบล็อกเชน](#ระบบเหรียญและบล็อกเชน-coin--blockchain-system)
+6. [ระบบถอนเหรียญ](#ระบบถอนเหรียญ-withdrawal-system)
+7. [ระบบ Signer](#ระบบ-signer-signer-system)
+
+---
+
+
+## 🕹️ ภาพรวมโปรเจค
+
+> **Doom Guy NFT** คือโปรเจคเกมกระโดด (Jump Game) บนเว็บที่ผสมผสานกับระบบขุดเหรียญ (Mining) และระบบถอนเหรียญออกสู่กระเป๋าเงินดิจิทัลจริง โดยสร้างขึ้นเพื่อการศึกษา Ruby on Rails และเทคโนโลยีบล็อกเชน ผู้เล่นสามารถสนุกกับเกมกระโดดและทดลองขุดเหรียญ DOOM Token พร้อมเรียนรู้การเชื่อมต่อและการทำงานกับ blockchain อย่างโปร่งใสและปลอดภัย
+
+---
+
+
+## 🛠️ สแต็กเทคโนโลยี (Technology Stack)
+
+
+| Layer         | เทคโนโลยีหลัก |
+|---------------|:-----------------------------|
+| **Backend**   | Ruby on Rails, ActiveRecord, Sidekiq/ActiveJob, SQLite3/PostgreSQL, Redis |
+| **Frontend**  | HTML5, CSS3, JavaScript (ES6+), Webpacker, StimulusJS, SASS |
+| **Blockchain**| Ethereum, ERC-20, Web3.js, signer.js |
+
+
+
+
+---
+
+
+## 🎮 ระบบเกม (Game System)
+
+> **หมายเหตุ:** ระบบเกม Doom Guy NFT เน้นการเป็นเจ้าของ NFT จริง การอัปเกรดตัวละคร/อุปกรณ์ และการเล่นเพื่อรับรางวัล (Play-to-Earn)
+
+
+
+## ⛏️ ระบบขุดเหรียญ (Mining System)
+
+ระบบขุดเหรียญใน Doom Guy NFT ถูกออกแบบให้ผู้เล่นมีส่วนร่วมกับการสร้างเหรียญในเกมอย่างโปร่งใสและยุติธรรม โดยใช้หลักการ Proof-of-Work (PoW) คล้ายกับการขุดเหรียญคริปโตจริง:
+
+- **Proof-of-Work (PoW) Mini-Game**: ผู้เล่นจะต้องแก้โจทย์คณิตศาสตร์ (hash puzzle) ด้วยการใช้พลังประมวลผลของเครื่องตนเองผ่านเบราว์เซอร์ ใครแก้ได้ก่อนจะได้รับรางวัลเป็น DOOM Token
+- **Mining Worker**: ใช้ JavaScript worker (public/mining-worker.js) เพื่อประมวลผลการขุดแบบ background ในเบราว์เซอร์ ช่วยให้การขุดไม่รบกวนการใช้งานหลัก
+- **Token Rewards**: เมื่อขุดสำเร็จ ระบบจะโอน DOOM Token (ERC-20) เข้าบัญชีในเกมของผู้เล่นทันที
+- **Difficulty Adjustment**: ความยากของโจทย์จะปรับอัตโนมัติตามจำนวนผู้เล่นและความเร็วในการขุด เพื่อรักษาสมดุลของระบบเศรษฐกิจในเกม
+- **ความโปร่งใส**: ทุกบล็อกที่ขุดสำเร็จและธุรกรรมที่เกี่ยวข้องจะถูกบันทึกและตรวจสอบได้ผ่าน smart contract บนบล็อกเชน
+
+---
+
+## 💸 ระบบถอนเหรียญ (Withdrawal System)
+
+ระบบถอนเหรียญออกนอกเกม Doom Guy NFT ช่วยให้ผู้เล่นสามารถนำ DOOM Token ที่ขุดหรือได้รับจากกิจกรรมต่าง ๆ ไปใช้ในโลกภายนอกได้จริง:
+
+- **On-Chain Withdrawals**: ผู้เล่นสามารถร้องขอถอน DOOM Token จากบัญชีในเกมไปยังกระเป๋า Ethereum ของตนเองได้โดยตรง
+- **Withdrawal Queue**: เพื่อประหยัดค่าธรรมเนียม (gas fee) ระบบจะรวมคำขอถอนหลายรายการเป็นธุรกรรมเดียวและดำเนินการเป็นรอบ ๆ
+- **การตรวจสอบความปลอดภัย**: ทุกคำขอถอนจะต้องผ่านการตรวจสอบลายเซ็นดิจิทัล (Signer System) เพื่อป้องกันการปลอมแปลงหรือโจรกรรม
+- **โปร่งใสและตรวจสอบได้**: รายการถอนทั้งหมดจะถูกบันทึกบนบล็อกเชน สามารถตรวจสอบย้อนหลังได้ผ่าน Etherscan
+
+---
+
+## ✍️ ระบบ Signer (Signer System)
+
+ระบบ Signer เป็นหัวใจสำคัญของความปลอดภัยใน Doom Guy NFT โดยเฉพาะกับธุรกรรมที่สำคัญ เช่น การถอนเหรียญ:
+
+- **วัตถุประสงค์**: รับรองว่าทุกธุรกรรมถอนเหรียญหรือธุรกรรมสำคัญอื่น ๆ มาจากผู้เล่นตัวจริง ไม่ใช่ผู้ไม่หวังดี
+- **signer.js**: สคริปต์ Node.js ที่ใช้สร้างลายเซ็นดิจิทัล (cryptographic signature) สำหรับแต่ละคำขอถอน โดยใช้ mnemonic phrase ของระบบ (ไม่ใช่ของผู้เล่น)
+- **Mnemonic-Based**: ใช้ mnemonic phrase ในการสร้าง private key แบบ deterministic ทำให้สามารถสร้างลายเซ็นที่ตรวจสอบย้อนกลับได้
+- **Verification**: ฝั่ง backend จะตรวจสอบลายเซ็นทุกครั้งก่อนอนุมัติธุรกรรมถอนเหรียญ หากลายเซ็นไม่ถูกต้องจะไม่ดำเนินการถอน
+- **ตัวอย่างการใช้งาน**:
+
+```sh
+node signer.js <address> <amount> <nonce> <contract_address> <mnemonic_words>
+```
+
+- **Security Practices**: mnemonic phrase จะไม่ถูกเก็บไว้ถาวรบนเซิร์ฟเวอร์ ลายเซ็นจะถูกสร้างแบบชั่วคราวและใช้เฉพาะกับธุรกรรมที่ร้องขอเท่านั้น
+- **Audit & Transparency**: โค้ด signer.js และกระบวนการตรวจสอบเปิดเผยต่อสาธารณะ สามารถตรวจสอบความถูกต้องได้
+
+---
+
+
+
+## 💰 ระบบเหรียญและบล็อกเชน (Coin & Blockchain System)
+
+
+### 📦 ข้อมูลสำคัญของ DOOM Token
+
+| รายการ | รายละเอียด |
+|--------|:-------------------------------------------------------------|
+| **ชื่อเหรียญ** | DOOM Token |
+| **Contract Address** | `0x7b81bff652e5a1a6d196cb721de7e7044a559521` |
+| **Blockchain** | Ethereum Mainnet |
+
+> [!TIP]
+> 🔗 สามารถตรวจสอบธุรกรรมและยอดคงเหลือของ DOOM Token ได้ที่ [Etherscan](https://etherscan.io/address/0x7b81bff652e5a1a6d196cb721de7e7044a559521)
+
+#### 📌 ความสำคัญของ Blockchain Address
+Contract Address คือที่อยู่ของ smart contract บนบล็อกเชนที่ใช้ควบคุมเหรียญ DOOM Token ทุกธุรกรรมที่เกี่ยวข้องกับเหรียญนี้ (เช่น การโอน, การถอน, การรับรางวัล) จะถูกบันทึกและตรวจสอบได้ผ่าน address นี้บน Ethereum explorer
+
+#### 🛡️ การใช้งาน Address ในระบบ
+- เมื่อผู้เล่นถอนเหรียญ DOOM Token ออกจากเกม เหรียญจะถูกโอนจาก contract address นี้ไปยังกระเป๋า Ethereum ของผู้เล่น
+- การรับรางวัล, ขุดเหรียญ, หรือกิจกรรมอื่น ๆ ที่เกี่ยวข้องกับ DOOM Token จะอ้างอิง address นี้เสมอ
+
+> [!WARNING]
+> **ข้อควรระวัง:** โปรดตรวจสอบ address ให้ถูกต้องก่อนทำธุรกรรมทุกครั้ง เพื่อป้องกันการสูญเสียเหรียญ
+
+
+
+### 🪙 โครงสร้างเหรียญในเกม (In-Game Token: ERC-20)
+- **มาตรฐาน ERC-20**: เหรียญในเกมถูกสร้างบน Ethereum ตามมาตรฐาน ERC-20 (ดูรายละเอียดที่ DOOM Token Address ด้านบน) ทำให้สามารถโอน ขาย หรือใช้งานบนแพลตฟอร์ม DeFi อื่น ๆ ได้
+
+
+
+### 🔗 การทำงานบนบล็อกเชน (Blockchain Integration)
+- **Smart Contract**: ทุกธุรกรรมสำคัญ (mint, transfer, withdraw) ถูกบันทึกบนบล็อกเชนแบบโปร่งใส ตรวจสอบได้
+
+
+
+### 🛡️ ความปลอดภัยและความยุติธรรม (Security & Fairness)
+- **Smart Contract Audit**: สัญญาอัจฉริยะทุกตัวผ่านการตรวจสอบช่องโหว่
+- **Rate Limiting**: ป้องกันการโจมตีหรือ spam ในระบบขุดและถอน
+- **Data Encryption**: ข้อมูลสำคัญถูกเข้ารหัสทั้งขณะส่งและเก็บ
+
+---
+
+
+## 💸 ระบบถอนเหรียญ (Withdrawal System)
+
+- **On-Chain Withdrawals**: ผู้เล่นสามารถถอนเหรียญ ERC-20 ที่ขุดหรือได้รับออกไปยังกระเป๋า Ethereum ของตนเองได้จริง
+- **Withdrawal Queue**: ระบบถอนแบบคิว เพื่อรวมธุรกรรมและลดค่าธรรมเนียม (gas fee)
+- **Security**: ใช้ multi-signature และการตรวจสอบลายเซ็น (signer) เพื่อความปลอดภัย
+
+---
+
+
+## ✍️ ระบบ Signer (Signer System)
+
+
+- **วัตถุประสงค์**: รับรองความถูกต้องและความปลอดภัยของธุรกรรมสำคัญ เช่น การถอนเหรียญ
+- **signer.js**: สคริปต์ Node.js สำหรับสร้างลายเซ็นดิจิทัล (cryptographic signature) เพื่อยืนยันธุรกรรม
+- **Mnemonic-Based**: ใช้ mnemonic phrase ในการสร้าง private key แบบ deterministic
+- **Verification**: Backend ตรวจสอบลายเซ็นก่อนอนุมัติธุรกรรม
+
+<details>
+<summary>🧑‍💻 <b>ตัวอย่างการใช้งาน signer.js</b></summary>
+
+```sh
+node signer.js <address> <amount> <nonce> <contract_address> <mnemonic_words>
+```
+
+</details>
+
+- **Security Practices**: mnemonic phrase จะไม่ถูกเก็บบนเซิร์ฟเวอร์ ลายเซ็นจะถูกสร้างแบบชั่วคราวเท่านั้น
+
+---
+
+<div align="center">
+  <b>🌟 Doom Guy NFT – สินทรัพย์ดิจิทัลของคุณ เริ่มต้นที่นี่! 🌟</b>
+</div>
+
+---
+
+## 🙏 ผู้จัดทำ
+
+**นาย พัชระ อัลอุมารี**  
+รหัสนิสิต: 6651630177  
+GitHub: [MrPatchara](https://github.com/MrPatchara)
+
+---
+

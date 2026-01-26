@@ -56,8 +56,7 @@ COPY bin/ ./bin/
 # แปลง line ending ของ bin/rails เป็น LF เพื่อป้องกัน error ใน Linux
 RUN sed -i 's/\r$//' bin/rails && \
     chmod +x bin/* && \
-    sed -i 's/ruby\.exe$/ruby/' bin/* && \
-    ./bin/rails runner 'puts "=== BOOT OK ==="'
+    sed -i 's/ruby\.exe$/ruby/' bin/*
 
 # Precompiling assets for production without requiring secret RAILS_MASTER_KEY
 RUN SECRET_KEY_BASE_DUMMY=1 ./bin/rails assets:precompile

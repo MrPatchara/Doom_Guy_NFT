@@ -1,64 +1,65 @@
+
+# Refactor: ดึงข้อมูลจาก DB แทน session
 class WalletController < ApplicationController
   def index
     @wallet_address = session[:wallet_address]
     if @wallet_address.present?
       character = Character.find_by(wallet_address: @wallet_address)
       @balance = character&.balance.to_d || 0.to_d
-      session[:wallet_balance] = @balance
+      @transactions = Transaction.where(wallet_address: @wallet_address).order(created_at: :desc).limit(100)
+      @total_withdrawn = @transactions.where(tx_type: 'withdraw').sum(:amount)
     else
       @balance = 0.to_d
+      @transactions = []
+      @total_withdrawn = 0
     end
-    @transactions = get_transactions
-    @total_withdrawn = @transactions.select { |t| t[:type] == 'withdraw' }.sum { |t| t[:amount].to_i }
   end
 
   def balance
+    wallet_address = session[:wallet_address]
+    character = Character.find_by(wallet_address: wallet_address)
     render json: {
-      wallet_address: session[:wallet_address],
-      balance: session[:wallet_balance] || 0,
-      currency: "DOE" # POW Coin
+      wallet_address: wallet_address,
+      balance: character&.balance || 0,
+      currency: "DOE"
     }
   end
 
   def withdraw
     amount = params[:amount].to_f
-    current_balance = session[:wallet_balance] || 0
-    
+    wallet_address = session[:wallet_address]
+    character = Character.find_by(wallet_address: wallet_address)
     if amount <= 0
       render json: { success: false, error: "จำนวนเงินต้องมากกว่า 0" }, status: :unprocessable_entity
-    elsif amount > current_balance
+    elsif character.nil? || amount > character.balance
       render json: { success: false, error: "ยอดเงินไม่เพียงพอ" }, status: :unprocessable_entity
-    elsif session[:wallet_address].blank?
+    elsif wallet_address.blank?
       render json: { success: false, error: "กรุณาเชื่อมต่อ MetaMask" }, status: :unprocessable_entity
     else
       # Process withdrawal
-      session[:wallet_balance] = current_balance - amount
-      
-      # Record transaction
-      add_transaction({
-        type: "withdraw",
-        amount: amount,
-        to: session[:wallet_address],
-        timestamp: Time.now.to_i
-      })
-      
+      character.balance -= amount
+      character.save!
+      Transaction.create!(wallet_address: wallet_address, tx_type: "withdraw", amount: amount, to: wallet_address, timestamp: Time.now.to_i)
       render json: {
         success: true,
-        new_balance: session[:wallet_balance],
+        new_balance: character.balance,
         transaction_id: SecureRandom.hex(32)
       }
     end
   end
 
   def transactions
+    wallet_address = session[:wallet_address]
+    txs = Transaction.where(wallet_address: wallet_address).order(created_at: :desc).limit(100)
     render json: {
-      transactions: get_transactions,
-      total: get_transactions.length
+      transactions: txs,
+      total: txs.length
     }
   end
 
   def latest_balance
-    character = Character.find_by(wallet_address: session[:wallet_address])
+    wallet_address = session[:wallet_address]
+    character = Character.find_by(wallet_address: wallet_address)
     render json: { balance: character&.balance || 0 }
   end
 
@@ -97,11 +98,10 @@ class WalletController < ApplicationController
       Rails.logger.info "Node.js stderr: #{stderr.read.strip}"
     end
 
-
     # ลดเหรียญในเกมหลัง sign สำเร็จ
     character.balance -= amount
     character.save!
-    session[:wallet_balance] = character.balance
+    Transaction.create!(wallet_address: wallet_address, tx_type: "withdraw", amount: amount, to: wallet_address, timestamp: Time.now.to_i)
 
     render json: {
       success: true,
@@ -111,16 +111,6 @@ class WalletController < ApplicationController
     }
   end
 
-  private
 
-  def get_transactions
-    session[:transactions] ||= []
-  end
-
-  def add_transaction(transaction)
-    session[:transactions] ||= []
-    session[:transactions] << transaction
-    # Keep only last 100 transactions
-    session[:transactions] = session[:transactions].last(100)
-  end
+# Transaction model ต้องมี field: wallet_address, tx_type, amount, to, timestamp
 end

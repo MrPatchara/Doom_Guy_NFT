@@ -53,8 +53,9 @@ RUN bundle exec bootsnap precompile -j 1 app/ lib/
 
 # Adjust binfiles to be executable on Linux
 COPY bin/ ./bin/
-RUN chmod +x bin/* && \
-    sed -i "s/\r$//g" bin/* && \
+# แปลง line ending ของ bin/rails เป็น LF เพื่อป้องกัน error ใน Linux
+RUN sed -i 's/\r$//' bin/rails && \
+    chmod +x bin/* && \
     sed -i 's/ruby\.exe$/ruby/' bin/* && \
     ./bin/rails runner 'puts "=== BOOT OK ==="'
 

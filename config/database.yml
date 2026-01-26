@@ -91,4 +91,5 @@ production:
 
 cable:
   production:
+    adapter: postgresql
     url: <%= ENV["DATABASE_URL"] %>

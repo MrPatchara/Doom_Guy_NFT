@@ -36,6 +36,19 @@
 !/app/assets/builds/.keep
 /public/assets
 
+# Additional ignores for Docker best practices
+test/
+spec/
+*.md
+*.log
+coverage/
+.DS_Store
+.env
+.env.*
+.byebug_history
+public/packs
+public/packs-test
+
 # Ignore CI service files.
 /.github
 
